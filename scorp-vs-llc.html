@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 S-Corp vs LLC Tax Savings &amp; Reasonable Salary Calculator | LedgerKit</title>
+<meta name="description" content="Compare annual tax savings at different S-Corp salaries and business profits.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026 S-Corp vs LLC Tax Savings &amp; Reasonable Salary Calculator">
+<meta property="og:description" content="Compare annual tax savings at different S-Corp salaries and business profits.">
+<meta property="og:url" content="https://luke23691966.github.io/us-2026-tax-calculators/scorp-vs-llc.html">
+<link rel="canonical" href="./scorp-vs-llc.html">
+<link rel="stylesheet" href="./css/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "2026 S-Corp vs LLC Tax Savings & Reasonable Salary Calculator", "url": "https://luke23691966.github.io/us-2026-tax-calculators/scorp-vs-llc.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How should I choose a reasonable salary?", "acceptedAnswer": {"@type": "Answer", "text": "Use comparable pay for your duties, hours and experience. The savings chart cannot establish reasonable compensation."}}, {"@type": "Question", "name": "What does the comparison include?", "acceptedAnswer": {"@type": "Answer", "text": "Enter profit before owner pay, retirement and fees. Savings include payroll tax, federal income tax, state tax on positive adjusted income and fees. QBI is simplified to 20% of eligible income, subject to the taxable income limit. Phaseouts are excluded."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="./index.html"><span class="icon c0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8m-8 5h1m3 0h1m3 0h.1M8 16h1m3 0h1m3 0h.1"/></svg></span>LedgerKit</a>
+<nav aria-label="Main"><a href="./index.html">Hub</a><a href="./scorp-vs-llc.html" aria-current="page">S-Corp vs LLC</a><a href="./solo-401k-vs-sep-ira.html">Solo 401(k) vs SEP IRA</a><a href="./quarterly-tax.html">Quarterly Tax</a><a href="./brrrr-analyzer.html">BRRRR Analyzer</a></nav></div></header>
+<main class="wrap">
+<header class="intro"><span class="icon c1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V4q0-1 1-1h9v18m0-13h5v13M8 7h.5m3 0h.5M8 11h.5m3 0h.5M8 15h.5m3 0h.5M9 21v-3h2v3"/></svg></span><div><h1>2026 S-Corp vs LLC Tax Savings &amp; Reasonable Salary Calculator</h1><p>Compare annual tax savings at different S-Corp salaries and business profits.</p></div></header>
+<div class="workspace"><form data-model="scorp"><div class="heading"><h2>Your inputs</h2><button type="reset">Reset example</button></div>
+<p>Change any value to update the estimate.</p><div class="fields"><label>Net business profit<span>$<input type="number" name="profit" required min="0" max="1000000000" step="any" value="160000"></span></label>
+<label>Reasonable W-2 salary<span>$<input type="number" name="salary" required min="0" max="1000000000" step="any" value="70000"></span></label>
+<label>Filing status<span><select name="filing"><option value="single">Single</option><option value="joint">Married filing jointly</option></select></span></label>
+<label>State income tax<span><input type="number" name="state" required min="0" max="100" step="any" value="5">%</span></label>
+<label>Annual S-Corp fees<span>$<input type="number" name="fees" required min="0" max="1000000000" step="any" value="2820"></span></label>
+<label>Pre-tax retirement<span>$<input type="number" name="retirement" required min="0" max="1000000000" step="any" value="10000"></span></label>
+<label>Other W-2 wages<span>$<input type="number" name="wages" required min="0" max="1000000000" step="any" value="0"></span></label>
+</div></form>
+<div><aside id="error" hidden>Complete all fields using values within the allowed ranges.</aside>
+<section id="results" aria-label="Live estimate"><div class="rows"><div><span>Net annual S-Corp savings</span><output id="savings"></output></div>
+<div><span>LLC self-employment tax</span><output id="se"></output></div>
+<div><span>S-Corp FICA, both shares</span><output id="fica"></output></div>
+<div><span>QBI difference (LLC less S-Corp)</span><output id="qbiGap"></output></div>
+<div><span>LLC federal income tax</span><output id="llcFederal"></output></div>
+<div><span>S-Corp federal income tax</span><output id="corpFederal"></output></div>
+<div><span>LLC state tax</span><output id="llcState"></output></div>
+<div><span>S-Corp state tax</span><output id="corpState"></output></div>
+<div><span>LLC total tax</span><output id="llcTotal"></output></div>
+<div><span>S-Corp tax and fees</span><output id="corpTotal"></output></div>
+</div><div id="chart"></div></section>
+<div class="offers"><a class="button" href="https://luke901.gumroad.com/l/us-scorp-vs-llc-tax-calculator">Full Excel workbook · $19 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="secondary" href="https://luke901.gumroad.com/l/us-self-employed-tax-quick-check-free">$0+ Free Excel Quick-Check <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></div></div>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>How should I choose a reasonable salary?</summary><p>Use comparable pay for your duties, hours and experience. The savings chart cannot establish reasonable compensation.</p></details><details><summary>What does the comparison include?</summary><p>Enter profit before owner pay, retirement and fees. Savings include payroll tax, federal income tax, state tax on positive adjusted income and fees. QBI is simplified to 20% of eligible income, subject to the taxable income limit. Phaseouts are excluded.</p></details></section>
+</main>
+<footer class="wrap"><p>For educational use only. Estimates are not CPA, legal, tax, or investment advice. Verify your assumptions with a qualified professional.</p>
+<a href="./index.html">All calculators</a></footer>
+<script type="module" src="./js/ui.js"></script>
+</body>
+</html>

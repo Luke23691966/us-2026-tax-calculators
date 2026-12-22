@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 310" fill="none">
+ <defs>
+  <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#9bcfc4"/></pattern>
+  <g id="coin" stroke="#163947" stroke-width="2.5">
+   <path d="M-38 0v10a38 11 0 0 0 76 0V0" fill="#eda633"/>
+   <ellipse rx="38" ry="11" fill="#ffda73"/>
+   <path d="M-27 9v7m8-5v7m8-6v7" stroke-width="1.5"/>
+  </g>
+  <g id="key" stroke="#153644" stroke-width="2"><rect width="28" height="23" rx="6" fill="#9abcb9"/><rect width="28" height="20" rx="6" fill="#fafdf8"/></g>
+  <path id="star" d="M0-15Q1-1 13 0 1 2 0 15-1 2-13 0-1-1 0-15Z" fill="#ffc753" stroke="#143845" stroke-width="2"/>
+ </defs>
+ <path fill="#d4f2e7" d="M83 146c-2-70 85-121 171-120 82 1 158 50 159 133 1 78-78 121-174 120S84 235 83 146"/>
+ <path fill="url(#dots)" d="M38 79h100v123H38zM332 132h110v120H332z"/>
+ <ellipse cx="250" cy="268" rx="178" ry="14" fill="#c2e6db"/>
+ <g stroke="#153644" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <g transform="translate(255 32) rotate(13)">
+   <path d="M0 0h122l33 33v165H0Z" fill="#fff"/>
+   <path d="M122 0v33h33" fill="#d4eae6"/>
+   <path d="M37 132h98m-98 15h98m-98 15h72" stroke="#94b2b6"/>
+   <path d="M44 111V95h17v16m12 0V80h17v31m12 0V64h17v47" fill="#6dd6b6" stroke-width="2"/>
+   <path d="M32 112h101M37 78l24-20 16 6 31-32m-14 0h14v14"/>
+  </g>
+  <g transform="translate(106 62) rotate(-10)">
+   <rect y="7" width="175" height="216" rx="20" fill="#164556"/>
+   <rect width="175" height="214" rx="19" fill="#38b69a"/>
+   <path d="M8 65V20Q8 8 21 8h115" stroke="#79e0bb" stroke-width="4"/>
+   <rect x="16" y="19" width="143" height="55" rx="9" fill="#173e49"/>
+   <rect x="16" y="24" width="143" height="50" rx="8" fill="#e9fcdd"/>
+   <text x="148" y="61" font-family="monospace" font-weight="bold" font-size="35" fill="#143845" stroke="none" text-anchor="end">2026</text>
+   <path d="M24 44l12-12m-8 20 19-19" stroke="white" stroke-width="5"/>
+   <g transform="translate(16 88)">
+    <use href="#key"/><use href="#key" x="38"/><use href="#key" x="76"/>
+    <use href="#key" y="29"/><use href="#key" x="38" y="29"/><use href="#key" x="76" y="29"/>
+    <use href="#key" y="58"/><use href="#key" x="38" y="58"/><use href="#key" x="76" y="58"/>
+    <use href="#key" y="87"/><use href="#key" x="38" y="87"/><use href="#key" x="76" y="87"/>
+    <rect x="114" width="28" height="23" rx="6" fill="#214d59"/><rect x="114" y="29" width="28" height="23" rx="6" fill="#214d59"/>
+    <path d="M122 11h12m-6-6v12m-6 23h12" stroke="white" stroke-width="2"/>
+    <rect x="114" y="58" width="28" height="52" rx="6" fill="#ffc653" stroke-width="2"/>
+    <path d="M122 80h12m-12 7h12"/>
+   </g>
+  </g>
+ </g>
+ <g transform="translate(359 249)">
+  <use href="#coin"/><use href="#coin" y="-12"/><use href="#coin" y="-24"/><use href="#coin" y="-36"/>
+ </g>
+ <g transform="translate(309 233) rotate(12)" stroke="#153644">
+  <circle r="38" fill="#eaa935" stroke-width="3"/><circle cx="-5" r="37" fill="#ffcf57" stroke-width="3"/>
+  <circle cx="-5" r="29" stroke="#df9323" stroke-width="2"/>
+  <path d="M5-12Q-3-19-12-12T-5 0 3 13Q-6 19-15 12M-5-21v42" stroke-width="4" stroke-linecap="round"/>
+ </g>
+ <use href="#star" x="74" y="95"/><use href="#star" x="416" y="106"/><use href="#star" x="212" y="21" transform="translate(17 4) scale(.8)"/>
+ <path d="M90 194h16m-8-8v16m304-34h14m-7-7v14" stroke="#198c79" stroke-width="3" stroke-linecap="round"/>
+</svg>

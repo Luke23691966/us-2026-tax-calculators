@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 Solo 401(k) vs SEP IRA Contribution &amp; Tax Savings Calculator | LedgerKit</title>
+<meta name="description" content="Compare contribution limits and tax savings for both retirement plans.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026 Solo 401(k) vs SEP IRA Contribution &amp; Tax Savings Calculator">
+<meta property="og:description" content="Compare contribution limits and tax savings for both retirement plans.">
+<meta property="og:url" content="https://luke23691966.github.io/us-2026-tax-calculators/solo-401k-vs-sep-ira.html">
+<link rel="canonical" href="./solo-401k-vs-sep-ira.html">
+<link rel="stylesheet" href="./css/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "2026 Solo 401(k) vs SEP IRA Contribution & Tax Savings Calculator", "url": "https://luke23691966.github.io/us-2026-tax-calculators/solo-401k-vs-sep-ira.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which income should I enter?", "acceptedAnswer": {"@type": "Answer", "text": "Use Schedule C profit for a sole proprietorship or owner W-2 pay for an S-Corp. Exclude shareholder distributions."}}, {"@type": "Question", "name": "How are savings estimated?", "acceptedAnswer": {"@type": "Answer", "text": "The model assumes fully deductible contributions, progressive federal rates and a flat state rate. It excludes QBI effects and Roth treatment. Check plan eligibility and catch-up rules before contributing."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="./index.html"><span class="icon c0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8m-8 5h1m3 0h1m3 0h.1M8 16h1m3 0h1m3 0h.1"/></svg></span>LedgerKit</a>
+<nav aria-label="Main"><a href="./index.html">Hub</a><a href="./scorp-vs-llc.html">S-Corp vs LLC</a><a href="./solo-401k-vs-sep-ira.html" aria-current="page">Solo 401(k) vs SEP IRA</a><a href="./quarterly-tax.html">Quarterly Tax</a><a href="./brrrr-analyzer.html">BRRRR Analyzer</a></nav></div></header>
+<main class="wrap">
+<header class="intro"><span class="icon c2"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a8 6 0 0 1 8-6h3l4-2v4l2 2h2v5l-3 1-2 4h-3v-2H9v2H6l-1-4a6 6 0 0 1-2-4Zm0 0Q0 12 1 9m8 0h4m3 2h.1"/></svg></span><div><h1>2026 Solo 401(k) vs SEP IRA Contribution &amp; Tax Savings Calculator</h1><p>Compare contribution limits and tax savings for both retirement plans.</p></div></header>
+<div class="workspace"><form data-model="solo"><div class="heading"><h2>Your inputs</h2><button type="reset">Reset example</button></div>
+<p>Change any value to update the estimate.</p><div class="fields"><label>Business entity<span><select name="entity"><option value="sole">Sole proprietor</option><option value="corp">S-Corp</option></select></span></label>
+<label>Age at year-end<span><input type="number" name="age" required min="1" max="120" step="1" value="52">years</span></label>
+<label>Net profit or owner W-2<span>$<input type="number" name="income" required min="0" max="1000000000" step="any" value="150000"></span></label>
+<label>Filing status<span><select name="filing"><option value="single">Single</option><option value="joint">Married filing jointly</option></select></span></label>
+<label>Other W-2 wages<span>$<input type="number" name="wages" required min="0" max="1000000000" step="any" value="0"></span></label>
+<label>Other 401(k) deferrals<span>$<input type="number" name="deferred" required min="0" max="1000000000" step="any" value="0"></span></label>
+<label>Other catch-up payments<span>$<input type="number" name="caught" required min="0" max="1000000000" step="any" value="0"></span></label>
+<label>State income tax<span><input type="number" name="state" required min="0" max="100" step="any" value="5">%</span></label>
+<label>Other taxable income<span>$<input type="number" name="other" required min="0" max="1000000000" step="any" value="0"></span></label>
+</div></form>
+<div><aside id="error" hidden>Complete all fields using values within the allowed ranges.</aside>
+<section id="results" aria-label="Live estimate"><div class="rows"><div><span>Extra tax savings with Solo 401(k)</span><output id="extra"></output></div>
+<div><span>Employee deferral</span><output id="employee"></output></div>
+<div><span>Employer contribution</span><output id="employer"></output></div>
+<div><span>Catch-up contribution</span><output id="catchUp"></output></div>
+<div><span>Solo 401(k) total</span><output id="total"></output></div>
+<div><span>SEP IRA total</span><output id="sep"></output></div>
+<div><span>Extra contribution room</span><output id="room"></output></div>
+<div><span>Solo 401(k) tax savings</span><output id="soloTax"></output></div>
+<div><span>SEP IRA tax savings</span><output id="sepTax"></output></div>
+</div><div id="chart"></div></section>
+<div class="offers"><a class="button" href="https://luke901.gumroad.com/l/us-solo-401k-vs-sep-ira-calculator">Full Excel workbook · $19 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></div></div>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>Which income should I enter?</summary><p>Use Schedule C profit for a sole proprietorship or owner W-2 pay for an S-Corp. Exclude shareholder distributions.</p></details><details><summary>How are savings estimated?</summary><p>The model assumes fully deductible contributions, progressive federal rates and a flat state rate. It excludes QBI effects and Roth treatment. Check plan eligibility and catch-up rules before contributing.</p></details></section>
+</main>
+<footer class="wrap"><p>For educational use only. Estimates are not CPA, legal, tax, or investment advice. Verify your assumptions with a qualified professional.</p>
+<a href="./index.html">All calculators</a></footer>
+<script type="module" src="./js/ui.js"></script>
+</body>
+</html>

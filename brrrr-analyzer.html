@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rental Property Cash Flow &amp; BRRRR Cash-Out Refi Calculator | LedgerKit</title>
+<meta name="description" content="Compare rental cash flow and cash invested before and after refinancing.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rental Property Cash Flow &amp; BRRRR Cash-Out Refi Calculator">
+<meta property="og:description" content="Compare rental cash flow and cash invested before and after refinancing.">
+<meta property="og:url" content="https://luke23691966.github.io/us-2026-tax-calculators/brrrr-analyzer.html">
+<link rel="canonical" href="./brrrr-analyzer.html">
+<link rel="stylesheet" href="./css/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Rental Property Cash Flow & BRRRR Cash-Out Refi Calculator", "url": "https://luke23691966.github.io/us-2026-tax-calculators/brrrr-analyzer.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What costs should I include?", "acceptedAnswer": {"@type": "Answer", "text": "Enter rent including other monthly income. Fixed costs include property taxes, insurance, HOA and utilities. The percentage expenses apply to gross rent. Holding costs exclude bridge interest."}}, {"@type": "Question", "name": "How is capital recycled measured?", "acceptedAnswer": {"@type": "Answer", "text": "Net refinance proceeds divided by project cost, including rehab, holding costs and bridge financing charges. Proceeds are measured before bridge payoff. Recovery can exceed 100% even when cash flow is negative."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="./index.html"><span class="icon c0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8m-8 5h1m3 0h1m3 0h.1M8 16h1m3 0h1m3 0h.1"/></svg></span>LedgerKit</a>
+<nav aria-label="Main"><a href="./index.html">Hub</a><a href="./scorp-vs-llc.html">S-Corp vs LLC</a><a href="./solo-401k-vs-sep-ira.html">Solo 401(k) vs SEP IRA</a><a href="./quarterly-tax.html">Quarterly Tax</a><a href="./brrrr-analyzer.html" aria-current="page">BRRRR Analyzer</a></nav></div></header>
+<main class="wrap">
+<header class="intro"><span class="icon c4"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 11 10-8 10 8m-17-2v12h14V9m-9 12v-7h4v7"/></svg></span><div><h1>Rental Property Cash Flow &amp; BRRRR Cash-Out Refi Calculator</h1><p>Compare rental cash flow and cash invested before and after refinancing.</p></div></header>
+<div class="workspace"><form data-model="rental"><div class="heading"><h2>Your inputs</h2><button type="reset">Reset example</button></div>
+<p>Change any value to update the estimate.</p><div class="fields"><label>Purchase price<span>$<input type="number" name="price" required min="0" max="1000000000" step="any" value="240000"></span></label>
+<label>Gross monthly rent<span>$<input type="number" name="rent" required min="0" max="1000000000" step="any" value="3050"></span></label>
+<label>Down payment<span><input type="number" name="down" required min="0" max="100" step="any" value="25">%</span></label>
+<label>Mortgage rate<span><input type="number" name="rate" required min="0" max="100" step="any" value="7">%</span></label>
+<label>Mortgage term<span><input type="number" name="years" required min="1" max="30" step="1" value="30">years</span></label>
+<label>Buying closing costs<span>$<input type="number" name="closing" required min="0" max="1000000000" step="any" value="6000"></span></label>
+<label>Rehab budget<span>$<input type="number" name="rehab" required min="0" max="1000000000" step="any" value="40000"></span></label>
+<label>Fixed costs per month<span>$<input type="number" name="fixed" required min="0" max="1000000000" step="any" value="385"></span></label>
+<label>Vacancy<span><input type="number" name="vacancy" required min="0" max="100" step="any" value="5">%</span></label>
+<label>Repairs<span><input type="number" name="repairs" required min="0" max="100" step="any" value="5">%</span></label>
+<label>CapEx reserve<span><input type="number" name="capex" required min="0" max="100" step="any" value="5">%</span></label>
+<label>Management<span><input type="number" name="management" required min="0" max="100" step="any" value="8">%</span></label>
+<label>After-repair value<span>$<input type="number" name="arv" required min="0" max="1000000000" step="any" value="365000"></span></label>
+<label>Refinance LTV<span><input type="number" name="ltv" required min="0" max="100" step="any" value="75">%</span></label>
+<label>Refinance rate<span><input type="number" name="refiRate" required min="0" max="100" step="any" value="7">%</span></label>
+<label>Refinance term<span><input type="number" name="term" required min="1" max="30" step="1" value="30">years</span></label>
+<label>Refinance fees<span>$<input type="number" name="costs" required min="0" max="1000000000" step="any" value="5500"></span></label>
+<label>Rehab period<span><input type="number" name="months" required min="0" max="1000000000" step="1" value="4">months</span></label>
+<label>Holding cost per month<span>$<input type="number" name="holding" required min="0" max="1000000000" step="any" value="2000"></span></label>
+<label>Bridge LTV (0 for cash)<span><input type="number" name="bridge" required min="0" max="100" step="any" value="0">%</span></label>
+<label>Bridge annual rate<span><input type="number" name="interest" required min="0" max="100" step="any" value="11">%</span></label>
+<label>Bridge points<span><input type="number" name="points" required min="0" max="100" step="any" value="2">%</span></label>
+</div></form>
+<div><aside id="error" hidden>Complete all fields using values within the allowed ranges.</aside>
+<section id="results" aria-label="Live estimate"><div class="rows"><div><span>Capital recycled</span><output id="recycled"></output></div>
+<table>
+<caption>Rental strategies</caption>
+<thead><tr><th scope="col">Measure</th><th scope="col">Buy &amp; hold</th><th scope="col">Cash-out refi</th></tr></thead>
+<tbody>
+<tr><th scope="row">Monthly cash flow</th><td><output id="buyFlow"></output></td><td><output id="refiFlow"></output></td></tr>
+<tr><th scope="row">Cash invested</th><td><output id="buyCash"></output></td><td><output id="left"></output></td></tr>
+</tbody>
+</table>
+<div><span>Monthly operating income</span><output id="noi"></output></div>
+<div><span>Original monthly payment</span><output id="payment"></output></div>
+<div><span>Refinanced monthly payment</span><output id="refiPayment"></output></div>
+<div><span>Total project cost</span><output id="project"></output></div>
+<div><span>Refinance loan</span><output id="loan"></output></div>
+<div><span>Net refinance proceeds</span><output id="proceeds"></output></div>
+<div><span>Excess cash out</span><output id="excess"></output></div>
+</div><div id="chart"></div></section>
+<div class="offers"><a class="button" href="https://luke901.gumroad.com/l/us-rental-property-brrrr-analyzer">Full Excel workbook · $19 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></div></div>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>What costs should I include?</summary><p>Enter rent including other monthly income. Fixed costs include property taxes, insurance, HOA and utilities. The percentage expenses apply to gross rent. Holding costs exclude bridge interest.</p></details><details><summary>How is capital recycled measured?</summary><p>Net refinance proceeds divided by project cost, including rehab, holding costs and bridge financing charges. Proceeds are measured before bridge payoff. Recovery can exceed 100% even when cash flow is negative.</p></details></section>
+</main>
+<footer class="wrap"><p>For educational use only. Estimates are not CPA, legal, tax, or investment advice. Verify your assumptions with a qualified professional.</p>
+<a href="./index.html">All calculators</a></footer>
+<script type="module" src="./js/ui.js"></script>
+</body>
+</html>

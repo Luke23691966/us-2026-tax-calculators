@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 Self-Employed Quarterly Estimated Tax &amp; Invoice Reserve Calculator | LedgerKit</title>
+<meta name="description" content="Estimate quarterly payments and how much to set aside from each invoice.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026 Self-Employed Quarterly Estimated Tax &amp; Invoice Reserve Calculator">
+<meta property="og:description" content="Estimate quarterly payments and how much to set aside from each invoice.">
+<meta property="og:url" content="https://luke23691966.github.io/us-2026-tax-calculators/quarterly-tax.html">
+<link rel="canonical" href="./quarterly-tax.html">
+<link rel="stylesheet" href="./css/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "2026 Self-Employed Quarterly Estimated Tax & Invoice Reserve Calculator", "url": "https://luke23691966.github.io/us-2026-tax-calculators/quarterly-tax.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I use the Q4 balance?", "acceptedAnswer": {"@type": "Answer", "text": "Use the remaining balance in place of the fourth equal payment. It subtracts tax already paid from the annual estimate. Check withholding and safe harbor rules separately."}}, {"@type": "Question", "name": "How is the reserve calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Annual tax divided by gross revenue, plus the buffer in percentage points. State tax uses pre-QBI taxable income. The simplified QBI estimate excludes phaseouts and service business limits."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="./index.html"><span class="icon c0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8m-8 5h1m3 0h1m3 0h.1M8 16h1m3 0h1m3 0h.1"/></svg></span>LedgerKit</a>
+<nav aria-label="Main"><a href="./index.html">Hub</a><a href="./scorp-vs-llc.html">S-Corp vs LLC</a><a href="./solo-401k-vs-sep-ira.html">Solo 401(k) vs SEP IRA</a><a href="./quarterly-tax.html" aria-current="page">Quarterly Tax</a><a href="./brrrr-analyzer.html">BRRRR Analyzer</a></nav></div></header>
+<main class="wrap">
+<header class="intro"><span class="icon c3"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h1m3 0h1m3 0h.1M8 17h1m3 0h1"/></svg></span><div><h1>2026 Self-Employed Quarterly Estimated Tax &amp; Invoice Reserve Calculator</h1><p>Estimate quarterly payments and how much to set aside from each invoice.</p></div></header>
+<div class="workspace"><form data-model="quarterly"><div class="heading"><h2>Your inputs</h2><button type="reset">Reset example</button></div>
+<p>Change any value to update the estimate.</p><div class="fields"><label>Gross revenue<span>$<input type="number" name="gross" required min="0" max="1000000000" step="any" value="120000"></span></label>
+<label>Business expenses<span>$<input type="number" name="expenses" required min="0" max="1000000000" step="any" value="20000"></span></label>
+<label>Filing status<span><select name="filing"><option value="single">Single</option><option value="joint">Married filing jointly</option></select></span></label>
+<label>Other W-2 wages<span>$<input type="number" name="wages" required min="0" max="1000000000" step="any" value="0"></span></label>
+<label>State income tax<span><input type="number" name="state" required min="0" max="100" step="any" value="5">%</span></label>
+<label>Eligible for QBI?<span><select name="qbi"><option value="yes">Yes</option><option value="no">No</option></select></span></label>
+<label>Tax already paid<span>$<input type="number" name="paid" required min="0" max="1000000000" step="any" value="18000"></span></label>
+<label>Invoice buffer<span><input type="number" name="buffer" required min="0" max="100" step="any" value="3">%</span></label>
+</div></form>
+<div><aside id="error" hidden>Complete all fields using values within the allowed ranges.</aside>
+<section id="results" aria-label="Live estimate"><div class="rows"><div><span>Invoice reserve with buffer</span><output id="reserve"></output></div>
+<div><span>Estimated annual tax</span><output id="annual"></output></div>
+<div><span>Target per quarter</span><output id="quarter"></output></div>
+<div><span>Remaining Q4 balance</span><output id="remaining"></output></div>
+<div><span>Net profit</span><output id="profit"></output></div>
+<div><span>SE taxable earnings</span><output id="earnings"></output></div>
+<div><span>Social Security (OASDI)</span><output id="oasdi"></output></div>
+<div><span>Medicare</span><output id="medicare"></output></div>
+<div><span>Additional Medicare</span><output id="additional"></output></div>
+<div><span>Regular SE tax</span><output id="se"></output></div>
+<div><span>Half of SE tax</span><output id="half"></output></div>
+<div><span>Taxable before QBI</span><output id="before"></output></div>
+<div><span>QBI deduction</span><output id="deduction"></output></div>
+<div><span>Federal taxable income</span><output id="taxable"></output></div>
+<div><span>Federal income tax</span><output id="federal"></output></div>
+<div><span>State tax</span><output id="stateTax"></output></div>
+</div><div id="chart"></div></section>
+<div class="offers"><a class="button" href="https://luke901.gumroad.com/l/us-self-employed-tax-quick-check-free">$0+ Free Excel Quick-Check <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="secondary" href="https://luke901.gumroad.com/l/us-1099-freelancer-tax-invoice-tracker">Full 1099 Tax &amp; Invoice Tracker · $15 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></div></div>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>How do I use the Q4 balance?</summary><p>Use the remaining balance in place of the fourth equal payment. It subtracts tax already paid from the annual estimate. Check withholding and safe harbor rules separately.</p></details><details><summary>How is the reserve calculated?</summary><p>Annual tax divided by gross revenue, plus the buffer in percentage points. State tax uses pre-QBI taxable income. The simplified QBI estimate excludes phaseouts and service business limits.</p></details></section>
+</main>
+<footer class="wrap"><p>For educational use only. Estimates are not CPA, legal, tax, or investment advice. Verify your assumptions with a qualified professional.</p>
+<a href="./index.html">All calculators</a></footer>
+<script type="module" src="./js/ui.js"></script>
+</body>
+</html>
