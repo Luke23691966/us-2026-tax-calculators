@@ -1,3 +1,4 @@
+import {applyQueryParams, scenarioURL} from './share.js'
 import {scorp, solo, quarterly, rental} from './calculators.js'
 
 const form = document.querySelector('form')
@@ -83,5 +84,60 @@ function update() {
 }
 form.addEventListener('input',update)
 form.addEventListener('submit',event=>event.preventDefault())
-form.addEventListener('reset',()=>queueMicrotask(update))
+
+const copyButton = document.querySelector('#copy-link')
+const status = document.querySelector('#share-status')
+let noticeTimer
+
+function replaceURL(href) {
+  try {
+    window.history?.replaceState?.(window.history.state,'',href)
+  } catch {
+    // Some embedded contexts prohibit history changes.
+  }
+}
+
+async function copyLink(href) {
+  try {
+    await navigator.clipboard.writeText(href)
+    return true
+  } catch {
+    const text = document.createElement('textarea')
+    text.value = href
+    text.readOnly = true
+    text.style.position = 'fixed'
+    text.style.opacity = '0'
+    document.body.append(text)
+    try {
+      text.select()
+      return document.execCommand?.('copy')
+    } catch {
+      return false
+    } finally {
+      text.remove()
+      copyButton.focus()
+    }
+  }
+}
+
+copyButton.addEventListener('click',async () => {
+  if (!form.reportValidity()) return
+  const href = scenarioURL(window.location.href,form.elements)
+  replaceURL(href)
+  clearTimeout(noticeTimer)
+  if (await copyLink(href)) {
+    status.textContent = 'Link copied'
+    noticeTimer = setTimeout(() => { status.textContent = '' },2500)
+  } else {
+    status.textContent = 'Copy this link manually: ' + href
+  }
+})
+form.addEventListener('reset',() => {
+  clearTimeout(noticeTimer)
+  status.textContent = ''
+  replaceURL(scenarioURL(window.location.href,[]))
+  // Chromium can run microtasks before the native reset restores defaults.
+  setTimeout(update,0)
+})
+if (window.location.search) applyQueryParams(form.elements,window.location.search)
 update()
