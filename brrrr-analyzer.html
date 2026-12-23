@@ -9,7 +9,15 @@
 <meta property="og:title" content="Rental Property Cash Flow &amp; BRRRR Cash-Out Refi Calculator">
 <meta property="og:description" content="Compare rental cash flow and cash invested before and after refinancing.">
 <meta property="og:url" content="https://luke23691966.github.io/us-2026-tax-calculators/brrrr-analyzer.html">
-<link rel="canonical" href="./brrrr-analyzer.html">
+<meta property="og:image" content="https://luke23691966.github.io/us-2026-tax-calculators/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LedgerKit 2026 free calculators for S-Corp vs LLC, Solo 401(k) vs SEP IRA, quarterly tax, and BRRRR rental analysis">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rental Property Cash Flow &amp; BRRRR Cash-Out Refi Calculator">
+<meta name="twitter:description" content="Compare rental cash flow and cash invested before and after refinancing.">
+<meta name="twitter:image" content="https://luke23691966.github.io/us-2026-tax-calculators/og-card.png">
+<link rel="canonical" href="https://luke23691966.github.io/us-2026-tax-calculators/brrrr-analyzer.html">
 <link rel="stylesheet" href="./css/styles.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Rental Property Cash Flow & BRRRR Cash-Out Refi Calculator", "url": "https://luke23691966.github.io/us-2026-tax-calculators/brrrr-analyzer.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What costs should I include?", "acceptedAnswer": {"@type": "Answer", "text": "Enter rent including other monthly income. Fixed costs include property taxes, insurance, HOA and utilities. The percentage expenses apply to gross rent. Holding costs exclude bridge interest."}}, {"@type": "Question", "name": "How is capital recycled measured?", "acceptedAnswer": {"@type": "Answer", "text": "Net refinance proceeds divided by project cost, including rehab, holding costs and bridge financing charges. Proceeds are measured before bridge payoff. Recovery can exceed 100% even when cash flow is negative."}}]}</script>
@@ -19,7 +27,8 @@
 <nav aria-label="Main"><a href="./index.html">Hub</a><a href="./scorp-vs-llc.html">S-Corp vs LLC</a><a href="./solo-401k-vs-sep-ira.html">Solo 401(k) vs SEP IRA</a><a href="./quarterly-tax.html">Quarterly Tax</a><a href="./brrrr-analyzer.html" aria-current="page">BRRRR Analyzer</a></nav></div></header>
 <main class="wrap">
 <header class="intro"><span class="icon c4"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 11 10-8 10 8m-17-2v12h14V9m-9 12v-7h4v7"/></svg></span><div><h1>Rental Property Cash Flow &amp; BRRRR Cash-Out Refi Calculator</h1><p>Compare rental cash flow and cash invested before and after refinancing.</p></div></header>
-<div class="workspace"><form data-model="rental"><div class="heading"><h2>Your inputs</h2><button type="reset">Reset example</button></div>
+<div class="workspace"><form data-model="rental"><div class="heading"><h2>Your inputs</h2><div class="actions"><button type="button" id="copy-link">Copy scenario link</button><button type="reset">Reset example</button></div></div>
+<div id="share-status" role="status"></div>
 <p>Change any value to update the estimate.</p><div class="fields"><label>Purchase price<span>$<input type="number" name="price" required min="0" max="1000000000" step="any" value="240000"></span></label>
 <label>Gross monthly rent<span>$<input type="number" name="rent" required min="0" max="1000000000" step="any" value="3050"></span></label>
 <label>Down payment<span><input type="number" name="down" required min="0" max="100" step="any" value="25">%</span></label>
