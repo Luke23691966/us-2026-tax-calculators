@@ -123,3 +123,8 @@ caption{text-align:left;font-weight:700;font-size:1.05rem;margin:10px 0}
 td,th{padding:10px 2px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 th:first-child{text-align:left}
 tbody th{font-weight:400}
+form .heading,.actions{flex-wrap:wrap;gap:8px}
+.actions{display:flex;align-items:center}
+#copy-link{border:1px solid var(--green);border-radius:8px;padding:6px 10px;text-decoration:none;font-weight:600}
+#copy-link:hover{background:var(--green);color:white}
+#share-status{color:var(--green);font-size:.9rem;overflow-wrap:anywhere;user-select:all}
