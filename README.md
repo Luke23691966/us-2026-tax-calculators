@@ -1,11 +1,14 @@
-# LedgerKit v1.1 — Free 2026 US tax and rental calculators
+# LedgerKit v1.2 — Seven free US tax and personal finance calculators
 
-[Open the calculator hub](https://luke23691966.github.io/us-2026-tax-calculators/) to compare business structures, plan retirement contributions, estimate quarterly taxes, or model a rental refinance. No sign-up required.
+[Open the calculator hub](https://luke23691966.github.io/us-2026-tax-calculators/) to compare business structures, plan retirement contributions, estimate quarterly taxes, compare job offers or plan a loan payoff. No sign-up required.
 
 - [S-Corp vs LLC](https://luke23691966.github.io/us-2026-tax-calculators/scorp-vs-llc.html) — See how salary and annual fees affect estimated tax savings.
 - [Solo 401(k) vs SEP IRA](https://luke23691966.github.io/us-2026-tax-calculators/solo-401k-vs-sep-ira.html) — Compare contributions and tax savings by age and business type.
 - [Quarterly estimated tax](https://luke23691966.github.io/us-2026-tax-calculators/quarterly-tax.html) — Estimate quarterly payments and the percentage to reserve from each invoice.
 - [BRRRR analyzer](https://luke23691966.github.io/us-2026-tax-calculators/brrrr-analyzer.html) — Compare monthly cash flow and cash left in a rental before and after refinancing.
+- [W-2 vs 1099](https://luke23691966.github.io/us-2026-tax-calculators/w2-vs-1099.html) — Compare annual take-home pay and find the hourly rate that replaces salary after tax plus the employer match.
+- [Mortgage refinance and PMI](https://luke23691966.github.io/us-2026-tax-calculators/mortgage-refi-pmi.html) — Compare P&I savings and closing costs with the change in equity at sale. Model extra payments and the 80% LTV milestone separately.
+- [Debt snowball vs avalanche](https://luke23691966.github.io/us-2026-tax-calculators/debt-snowball-vs-avalanche.html) — Compare four debts under fixed minimums, smallest balance first and highest APR first. Unpaid balances at the 600-month limit display as 600+ months.
 
 ## 2026 IRS and SSA assumptions
 

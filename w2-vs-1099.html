@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 W-2 vs 1099 Take-Home Pay Calculator | LedgerKit</title>
+<meta name="description" content="Compare a salary with a contract offer and find the hourly rate that covers your take-home pay and employer match.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026 W-2 vs 1099 Take-Home Pay Calculator">
+<meta property="og:description" content="Compare a salary with a contract offer and find the hourly rate that covers your take-home pay and employer match.">
+<meta property="og:url" content="https://luke23691966.github.io/us-2026-tax-calculators/w2-vs-1099.html">
+<meta property="og:image" content="https://luke23691966.github.io/us-2026-tax-calculators/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LedgerKit 2026 free calculators for S-Corp vs LLC, Solo 401(k) vs SEP IRA, quarterly tax, and BRRRR rental analysis">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 W-2 vs 1099 Take-Home Pay Calculator">
+<meta name="twitter:description" content="Compare a salary with a contract offer and find the hourly rate that covers your take-home pay and employer match.">
+<meta name="twitter:image" content="https://luke23691966.github.io/us-2026-tax-calculators/og-card.png">
+<link rel="canonical" href="https://luke23691966.github.io/us-2026-tax-calculators/w2-vs-1099.html">
+<link rel="stylesheet" href="./css/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "2026 W-2 vs 1099 Take-Home Pay Calculator", "url": "https://luke23691966.github.io/us-2026-tax-calculators/w2-vs-1099.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does the break-even rate cover?", "acceptedAnswer": {"@type": "Answer", "text": "It matches annual W-2 take-home plus the employer match after contract expenses, health premiums and taxes. Enter fewer billable weeks to allow for unpaid time off. Zero billable hours gives a rate of $0."}}, {"@type": "Question", "name": "How are benefits counted?", "acceptedAnswer": {"@type": "Answer", "text": "Total compensation adds the bonus, match and employer health benefit to salary. Paid leave is already in salary. Its estimated value uses 260 workdays per year."}}, {"@type": "Question", "name": "Which taxes are included?", "acceptedAnswer": {"@type": "Answer", "text": "Both offers use 2026 federal brackets, the standard deduction and a flat state rate on adjusted income. The estimate includes Social Security, Medicare and Additional Medicare. It deducts half the regular self-employment tax and assumes eligible health premiums are deductible. It excludes QBI, credits and other household income."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="./index.html"><span class="icon c0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8m-8 5h1m3 0h1m3 0h.1M8 16h1m3 0h1m3 0h.1"/></svg></span>LedgerKit</a>
+<nav aria-label="Main"><a href="./index.html">Hub</a><a href="./scorp-vs-llc.html">S-Corp vs LLC</a><a href="./solo-401k-vs-sep-ira.html">Solo 401(k) vs SEP IRA</a><a href="./quarterly-tax.html">Quarterly Tax</a><a href="./brrrr-analyzer.html">BRRRR Analyzer</a><a href="./w2-vs-1099.html" aria-current="page">W-2 vs 1099</a><a href="./mortgage-refi-pmi.html">Mortgage Refi</a><a href="./debt-snowball-vs-avalanche.html">Debt Payoff</a></nav></div></header>
+<main class="wrap">
+<header class="intro"><span class="icon c1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v14H3zM8 7V3h8v4M3 12q9 4 18 0M12 13v3"/></svg></span><div><h1>2026 W-2 vs 1099 Take-Home Pay Calculator</h1><p>Compare a salary with a contract offer and find the hourly rate that covers your take-home pay and employer match.</p></div></header>
+<div class="workspace"><form data-model="w2vs1099"><div class="heading"><h2>Your inputs</h2><div class="actions"><button type="button" id="copy-link">Copy scenario link</button><button type="reset">Reset example</button></div></div>
+<div id="share-status" role="status"></div>
+<p>Change any value to update the estimate.</p><div class="fields"><label>W-2 base salary<span>$<input type="number" name="w2Salary" required min="0" max="1000000000" step="any" value="135000"></span></label>
+<label>Annual bonus<span>$<input type="number" name="w2Bonus" required min="0" max="1000000000" step="any" value="0"></span></label>
+<label>401(k) match on salary<span><input type="number" name="matchRate" required min="0" max="100" step="any" value="4">%</span></label>
+<label>Employer health benefit<span>$<input type="number" name="employerHealth" required min="0" max="1000000000" step="any" value="8400"></span></label>
+<label>Paid time off<span><input type="number" name="ptoDays" required min="0" max="260" step="1" value="20">days</span></label>
+<label>1099 hourly rate<span>$<input type="number" name="hourlyRate" required min="0" max="1000000000" step="any" value="85"></span></label>
+<label>Billable hours per week<span><input type="number" name="hoursPerWeek" required min="0" max="168" step="any" value="40">hours</span></label>
+<label>Billable weeks per year<span><input type="number" name="billableWeeks" required min="0" max="52" step="any" value="46">weeks</span></label>
+<label>Annual business expenses<span>$<input type="number" name="bizExpenses" required min="0" max="1000000000" step="any" value="6000"></span></label>
+<label>Annual self-paid premiums<span>$<input type="number" name="selfHealth" required min="0" max="1000000000" step="any" value="8400"></span></label>
+<label>Filing status<span><select name="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option></select></span></label>
+<label>State income tax<span><input type="number" name="stateRate" required min="0" max="25" step="any" value="5">%</span></label>
+</div></form>
+<div><aside id="error" hidden>Complete all fields using values within the allowed ranges.</aside>
+<section id="results" aria-label="Live estimate"><div class="rows"><div><span>Break-even 1099 hourly rate</span><output id="breakEvenHourly"></output></div>
+<div><span>Annual take-home difference (1099 less W-2)</span><output id="netDiff"></output></div>
+<div><span>W-2 take-home</span><output id="w2NetTakeHome"></output></div>
+<div><span>1099 take-home</span><output id="contractNetTakeHome"></output></div>
+<div><span>W-2 total compensation</span><output id="w2TotalComp"></output></div>
+<div><span>Employer 401(k) match</span><output id="match"></output></div>
+<div><span>PTO value included in salary</span><output id="ptoValue"></output></div>
+<div><span>1099 gross revenue</span><output id="contractGross"></output></div>
+<div><span>1099 profit before health premiums</span><output id="contractProfit"></output></div>
+</div><div id="chart"></div></section>
+<div class="offers"><a class="button" href="https://luke901.gumroad.com/l/us-w2-vs-1099-job-offer-calculator">Full 3-offer Excel workbook · US$15 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="secondary" href="https://luke901.gumroad.com/l/us-self-employed-tax-quick-check-free">Free Q4 Tax Quick-Check · $0+ <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></div></div>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>What does the break-even rate cover?</summary><p>It matches annual W-2 take-home plus the employer match after contract expenses, health premiums and taxes. Enter fewer billable weeks to allow for unpaid time off. Zero billable hours gives a rate of $0.</p></details><details><summary>How are benefits counted?</summary><p>Total compensation adds the bonus, match and employer health benefit to salary. Paid leave is already in salary. Its estimated value uses 260 workdays per year.</p></details><details><summary>Which taxes are included?</summary><p>Both offers use 2026 federal brackets, the standard deduction and a flat state rate on adjusted income. The estimate includes Social Security, Medicare and Additional Medicare. It deducts half the regular self-employment tax and assumes eligible health premiums are deductible. It excludes QBI, credits and other household income.</p></details></section>
+</main>
+<footer class="wrap"><p>For educational use only. Estimates are not CPA, legal, tax, or investment advice. Verify your assumptions with a qualified professional.</p>
+<a href="./index.html">All calculators</a></footer>
+<script type="module" src="./js/ui.js"></script>
+</body>
+</html>

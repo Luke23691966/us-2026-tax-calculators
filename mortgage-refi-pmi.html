@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mortgage Refinance, Extra Payment &amp; PMI Calculator | LedgerKit</title>
+<meta name="description" content="Compare refinancing with extra mortgage payments. Check closing cost recovery, interest savings and time to 80% loan-to-value.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mortgage Refinance, Extra Payment &amp; PMI Calculator">
+<meta property="og:description" content="Compare refinancing with extra mortgage payments. Check closing cost recovery, interest savings and time to 80% loan-to-value.">
+<meta property="og:url" content="https://luke23691966.github.io/us-2026-tax-calculators/mortgage-refi-pmi.html">
+<meta property="og:image" content="https://luke23691966.github.io/us-2026-tax-calculators/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LedgerKit 2026 free calculators for S-Corp vs LLC, Solo 401(k) vs SEP IRA, quarterly tax, and BRRRR rental analysis">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mortgage Refinance, Extra Payment &amp; PMI Calculator">
+<meta name="twitter:description" content="Compare refinancing with extra mortgage payments. Check closing cost recovery, interest savings and time to 80% loan-to-value.">
+<meta name="twitter:image" content="https://luke23691966.github.io/us-2026-tax-calculators/og-card.png">
+<link rel="canonical" href="https://luke23691966.github.io/us-2026-tax-calculators/mortgage-refi-pmi.html">
+<link rel="stylesheet" href="./css/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Mortgage Refinance, Extra Payment & PMI Calculator", "url": "https://luke23691966.github.io/us-2026-tax-calculators/mortgage-refi-pmi.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why can a lower payment cost more?", "acceptedAnswer": {"@type": "Answer", "text": "Extending the term can leave a larger balance at sale. Net savings compare principal and interest paid plus the remaining balance on each loan, with upfront closing costs added to the refinance. Positive savings favor refinancing."}}, {"@type": "Question", "name": "How does break-even work?", "acceptedAnswer": {"@type": "Answer", "text": "Divide closing costs by monthly principal and interest savings and round up to the next month. This simple measure excludes PMI, taxes and insurance."}}, {"@type": "Question", "name": "When could PMI end?", "acceptedAnswer": {"@type": "Answer", "text": "The estimate uses the first month the balance reaches 80% of the home value entered. Zero months means you are already at or below that level. Confirm cancellation requirements with your servicer. PMI savings are shown separately."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="./index.html"><span class="icon c0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8m-8 5h1m3 0h1m3 0h.1M8 16h1m3 0h1m3 0h.1"/></svg></span>LedgerKit</a>
+<nav aria-label="Main"><a href="./index.html">Hub</a><a href="./scorp-vs-llc.html">S-Corp vs LLC</a><a href="./solo-401k-vs-sep-ira.html">Solo 401(k) vs SEP IRA</a><a href="./quarterly-tax.html">Quarterly Tax</a><a href="./brrrr-analyzer.html">BRRRR Analyzer</a><a href="./w2-vs-1099.html">W-2 vs 1099</a><a href="./mortgage-refi-pmi.html" aria-current="page">Mortgage Refi</a><a href="./debt-snowball-vs-avalanche.html">Debt Payoff</a></nav></div></header>
+<main class="wrap">
+<header class="intro"><span class="icon c3"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 12 3l10 8M5 10v11h14V10M9 17l6-6M9 11h.1M15 17h.1"/></svg></span><div><h1>Mortgage Refinance, Extra Payment &amp; PMI Calculator</h1><p>Compare refinancing with extra mortgage payments. Check closing cost recovery, interest savings and time to 80% loan-to-value.</p></div></header>
+<div class="workspace"><form data-model="mortgageRefi"><div class="heading"><h2>Your inputs</h2><div class="actions"><button type="button" id="copy-link">Copy scenario link</button><button type="reset">Reset example</button></div></div>
+<div id="share-status" role="status"></div>
+<p>Change any value to update the estimate.</p><div class="fields"><label>Loan balance<span>$<input type="number" name="balance" required min="0" max="1000000000" step="any" value="380000"></span></label>
+<label>Home value<span>$<input type="number" name="homeValue" required min="0" max="1000000000" step="any" value="440000"></span></label>
+<label>Current rate<span><input type="number" name="currentRate" required min="0" max="100" step="any" value="6.875">%</span></label>
+<label>Remaining term<span><input type="number" name="remainingYears" required min="1" max="50" step="1" value="27">years</span></label>
+<label>Monthly PMI<span>$<input type="number" name="monthlyPmi" required min="0" max="1000000000" step="any" value="190"></span></label>
+<label>Refinance rate<span><input type="number" name="newRate" required min="0" max="100" step="any" value="5.75">%</span></label>
+<label>New term<span><input type="number" name="newTermYears" required min="1" max="50" step="1" value="30">years</span></label>
+<label>Closing costs<span>$<input type="number" name="closingCosts" required min="0" max="1000000000" step="any" value="6500"></span></label>
+<label>Extra monthly principal<span>$<input type="number" name="extraMonthly" required min="0" max="1000000000" step="any" value="300"></span></label>
+<label>Time until sale<span><input type="number" name="holdYears" required min="0" max="100" step="any" value="7">years</span></label>
+</div></form>
+<div><aside id="error" hidden>Complete all fields using values within the allowed ranges.</aside>
+<section id="results" aria-label="Live estimate"><div class="rows"><div><span>Net refinance savings by sale</span><output id="refiNetHoldSavings"></output></div>
+<div><span>Current monthly P&amp;I</span><output id="currentPI"></output></div>
+<div><span>Refinanced monthly P&amp;I</span><output id="newPI"></output></div>
+<div><span>Monthly P&amp;I savings</span><output id="monthlyPiSavings"></output></div>
+<div><span>Closing cost break-even</span><output id="breakEvenMonths"></output></div>
+<div><span>Lifetime interest saved with extra payments</span><output id="extraInterestSaved"></output></div>
+<div><span>Time saved with extra payments</span><output id="extraMonthsSaved"></output></div>
+<div><span>Time to 80% LTV at current payment</span><output id="pmiDropBaselineMonths"></output></div>
+<div><span>Time to 80% LTV with extra payments</span><output id="pmiDropExtraMonths"></output></div>
+<div><span>Potential PMI savings from extra payments</span><output id="pmiSaved"></output></div>
+</div><div id="chart"></div></section>
+<div class="offers"><a class="button" href="https://luke901.gumroad.com/l/us-mortgage-refi-extra-payment-calculator">Full month-by-month Excel workbook · US$12 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></div></div>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>Why can a lower payment cost more?</summary><p>Extending the term can leave a larger balance at sale. Net savings compare principal and interest paid plus the remaining balance on each loan, with upfront closing costs added to the refinance. Positive savings favor refinancing.</p></details><details><summary>How does break-even work?</summary><p>Divide closing costs by monthly principal and interest savings and round up to the next month. This simple measure excludes PMI, taxes and insurance.</p></details><details><summary>When could PMI end?</summary><p>The estimate uses the first month the balance reaches 80% of the home value entered. Zero months means you are already at or below that level. Confirm cancellation requirements with your servicer. PMI savings are shown separately.</p></details></section>
+</main>
+<footer class="wrap"><p>For educational use only. Estimates are not CPA, legal, tax, or investment advice. Verify your assumptions with a qualified professional.</p>
+<a href="./index.html">All calculators</a></footer>
+<script type="module" src="./js/ui.js"></script>
+</body>
+</html>

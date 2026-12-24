@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debt Snowball vs Avalanche Payoff Calculator | LedgerKit</title>
+<meta name="description" content="Compare payoff times and interest costs for up to four debts. See which balance you pay off first.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Debt Snowball vs Avalanche Payoff Calculator">
+<meta property="og:description" content="Compare payoff times and interest costs for up to four debts. See which balance you pay off first.">
+<meta property="og:url" content="https://luke23691966.github.io/us-2026-tax-calculators/debt-snowball-vs-avalanche.html">
+<meta property="og:image" content="https://luke23691966.github.io/us-2026-tax-calculators/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LedgerKit 2026 free calculators for S-Corp vs LLC, Solo 401(k) vs SEP IRA, quarterly tax, and BRRRR rental analysis">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Debt Snowball vs Avalanche Payoff Calculator">
+<meta name="twitter:description" content="Compare payoff times and interest costs for up to four debts. See which balance you pay off first.">
+<meta name="twitter:image" content="https://luke23691966.github.io/us-2026-tax-calculators/og-card.png">
+<link rel="canonical" href="https://luke23691966.github.io/us-2026-tax-calculators/debt-snowball-vs-avalanche.html">
+<link rel="stylesheet" href="./css/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Debt Snowball vs Avalanche Payoff Calculator", "url": "https://luke23691966.github.io/us-2026-tax-calculators/debt-snowball-vs-avalanche.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which debt gets the extra payment?", "acceptedAnswer": {"@type": "Answer", "text": "After minimums, snowball targets the smallest remaining balance. Avalanche targets the highest APR. Both reuse freed payments immediately. The minimum-only comparison stops each payment when its debt is cleared."}}, {"@type": "Question", "name": "What if I have fewer than four debts?", "acceptedAnswer": {"@type": "Answer", "text": "Set unused balances to zero. Their minimums are excluded from the budget. Interest accrues monthly at APR divided by 12 with no new charges."}}, {"@type": "Question", "name": "What does 600+ months mean?", "acceptedAnswer": {"@type": "Answer", "text": "A balance remains after 50 years. Interest and savings include only the first 600 months. Increase payments and check whether each minimum covers monthly interest."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="./index.html"><span class="icon c0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8m-8 5h1m3 0h1m3 0h.1M8 16h1m3 0h1m3 0h.1"/></svg></span>LedgerKit</a>
+<nav aria-label="Main"><a href="./index.html">Hub</a><a href="./scorp-vs-llc.html">S-Corp vs LLC</a><a href="./solo-401k-vs-sep-ira.html">Solo 401(k) vs SEP IRA</a><a href="./quarterly-tax.html">Quarterly Tax</a><a href="./brrrr-analyzer.html">BRRRR Analyzer</a><a href="./w2-vs-1099.html">W-2 vs 1099</a><a href="./mortgage-refi-pmi.html">Mortgage Refi</a><a href="./debt-snowball-vs-avalanche.html" aria-current="page">Debt Payoff</a></nav></div></header>
+<main class="wrap">
+<header class="intro"><span class="icon c2"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM3 10h18M7 15h3m4 0h3"/></svg></span><div><h1>Debt Snowball vs Avalanche Payoff Calculator</h1><p>Compare payoff times and interest costs for up to four debts. See which balance you pay off first.</p></div></header>
+<div class="workspace"><form data-model="debtPayoff"><div class="heading"><h2>Your inputs</h2><div class="actions"><button type="button" id="copy-link">Copy scenario link</button><button type="reset">Reset example</button></div></div>
+<div id="share-status" role="status"></div>
+<p>Change any value to update the estimate.</p><div class="fields"><label>Credit Card A balance<span>$<input type="number" name="d1Bal" required min="0" max="1000000000" step="any" value="4500"></span></label>
+<label>Credit Card A APR<span><input type="number" name="d1Apr" required min="0" max="100" step="any" value="24.99">%</span></label>
+<label>Credit Card A minimum<span>$<input type="number" name="d1Min" required min="0" max="1000000000" step="any" value="135"></span></label>
+<label>Credit Card B balance<span>$<input type="number" name="d2Bal" required min="0" max="1000000000" step="any" value="9200"></span></label>
+<label>Credit Card B APR<span><input type="number" name="d2Apr" required min="0" max="100" step="any" value="19.99">%</span></label>
+<label>Credit Card B minimum<span>$<input type="number" name="d2Min" required min="0" max="1000000000" step="any" value="230"></span></label>
+<label>Auto Loan balance<span>$<input type="number" name="d3Bal" required min="0" max="1000000000" step="any" value="14800"></span></label>
+<label>Auto Loan APR<span><input type="number" name="d3Apr" required min="0" max="100" step="any" value="6.9">%</span></label>
+<label>Auto Loan minimum<span>$<input type="number" name="d3Min" required min="0" max="1000000000" step="any" value="310"></span></label>
+<label>Student Loan balance<span>$<input type="number" name="d4Bal" required min="0" max="1000000000" step="any" value="10000"></span></label>
+<label>Student Loan APR<span><input type="number" name="d4Apr" required min="0" max="100" step="any" value="5.5">%</span></label>
+<label>Student Loan minimum<span>$<input type="number" name="d4Min" required min="0" max="1000000000" step="any" value="120"></span></label>
+<label>Extra monthly payment<span>$<input type="number" name="extraMonthly" required min="0" max="1000000000" step="any" value="300"></span></label>
+</div></form>
+<div><aside id="error" hidden>Complete all fields using values within the allowed ranges.</aside>
+<section id="results" aria-label="Live estimate"><div class="rows"><div><span>Avalanche interest savings vs minimums</span><output id="avalancheVsMinSaved"></output></div>
+<div><span>Avalanche savings vs snowball</span><output id="avalancheVsSnowballSaved"></output></div>
+<div><span>Minimums only</span><output id="minMonths"></output></div>
+<div><span>Minimums interest</span><output id="minInterest"></output></div>
+<div><span>Snowball payoff</span><output id="snowballMonths"></output></div>
+<div><span>Snowball interest</span><output id="snowballInterest"></output></div>
+<div><span>First paid with snowball</span><output id="snowballFirstPaid"></output></div>
+<div><span>Avalanche payoff</span><output id="avalancheMonths"></output></div>
+<div><span>Avalanche interest</span><output id="avalancheInterest"></output></div>
+<div><span>First paid with avalanche</span><output id="avalancheFirstPaid"></output></div>
+</div><div id="chart"></div></section>
+<div class="offers"><a class="button" href="https://luke901.gumroad.com/l/us-debt-snowball-avalanche-payoff-planner">Full 10-debt Excel workbook · US$12 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></div></div>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>Which debt gets the extra payment?</summary><p>After minimums, snowball targets the smallest remaining balance. Avalanche targets the highest APR. Both reuse freed payments immediately. The minimum-only comparison stops each payment when its debt is cleared.</p></details><details><summary>What if I have fewer than four debts?</summary><p>Set unused balances to zero. Their minimums are excluded from the budget. Interest accrues monthly at APR divided by 12 with no new charges.</p></details><details><summary>What does 600+ months mean?</summary><p>A balance remains after 50 years. Interest and savings include only the first 600 months. Increase payments and check whether each minimum covers monthly interest.</p></details></section>
+</main>
+<footer class="wrap"><p>For educational use only. Estimates are not CPA, legal, tax, or investment advice. Verify your assumptions with a qualified professional.</p>
+<a href="./index.html">All calculators</a></footer>
+<script type="module" src="./js/ui.js"></script>
+</body>
+</html>
