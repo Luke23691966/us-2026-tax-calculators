@@ -1,28 +1,39 @@
 import {applyQueryParams, scenarioURL} from './share.js'
-import {scorp, solo, quarterly, rental} from './calculators.js'
+import {scorp, solo, quarterly, rental, w2vs1099, mortgageRefi, debtPayoff} from './calculators.js'
 
 const form = document.querySelector('form')
-const calculate = {scorp,solo,quarterly,rental}[form.dataset.model]
+const calculate = {scorp,solo,quarterly,rental,w2vs1099,mortgageRefi,debtPayoff}[form.dataset.model]
 const money = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'})
 const compact = new Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:1})
 const chart = document.querySelector('#chart')
 const percentage = n => n.toFixed(2)+'%'
-const format = (key,n) => ['reserve','recycled'].includes(key) ? percentage(n) : money.format(n)
 
-function bars(results, groups) {
+function format(key,n,result) {
+  if (['reserve','recycled'].includes(key)) return percentage(n)
+  if (key==='breakEvenHourly') return money.format(n)+'/hr'
+  if (key==='breakEvenMonths' && n<0) return 'No break-even'
+  if (key.endsWith('FirstPaid')) return ['None','Credit Card A','Credit Card B','Auto Loan','Student Loan'][n]
+  if (key.endsWith('Months') || key==='extraMonthsSaved') {
+    if (calculate===debtPayoff && result[key.replace(/Months$/,'Unpaid')]) return '600+ months'
+    return n+(n===1?' month':' months')
+  }
+  return money.format(n)
+}
+
+function bars(results, groups, names) {
   // Independent scales keep monthly amounts readable beside invested capital.
-  return groups.map(([title,first,second])=>{
-    const values = [results[first],results[second]]
+  return groups.map(([title,...keys])=>{
+    const values = keys.map(key=>results[key])
     const max = Math.max(0,...values)
     const min = Math.min(0,...values)
     const scale = 100/(max-min || 1)
     return '<h3>'+title+'</h3>'+values.map((value,i)=>{
-      const name = calculate===solo ? ['Solo 401(k)','SEP IRA'][i] : ['Buy & hold','Cash-out refi'][i]
+      const name = names[i]
       const start = (Math.min(0,value)-min)*scale
       return `<div class="legend">${name}<strong>${money.format(value)}</strong></div>
         <svg aria-hidden="true" width="100%" height="13">
         <rect width="100%" height="13" rx="4" fill="#edf2f4"/>
-        <rect x="${start}%" width="${Math.abs(value)*scale}%" height="13" rx="4" fill="${i?'#5269be':'#078771'}"/>
+        <rect x="${start}%" width="${Math.abs(value)*scale}%" height="13" rx="4" fill="${['#078771','#5269be','#a9600c'][i]}"/>
         </svg>`
     }).join('')
   }).join('')
@@ -66,10 +77,16 @@ function update() {
     [key,form.elements.namedItem(key).type==='number' ? Number(v) : v]))
   const result = calculate(input)
   for (const field of document.querySelectorAll('output')) {
-    field.value = format(field.id,result[field.id])
+    field.value = format(field.id,result[field.id],result)
   }
-  if (calculate===solo) chart.innerHTML = bars(result,[['Annual contributions','total','sep'],['Tax savings','soloTax','sepTax']])
-  if (calculate===rental) chart.innerHTML = bars(result,[['Monthly cash flow','buyFlow','refiFlow'],['Cash left in deal','buyCash','left']])
+  if (calculate===solo) chart.innerHTML = bars(result,[['Annual contributions','total','sep'],['Tax savings','soloTax','sepTax']],['Solo 401(k)','SEP IRA'])
+  if (calculate===rental) chart.innerHTML = bars(result,[['Monthly cash flow','buyFlow','refiFlow'],['Cash left in deal','buyCash','left']],['Buy & hold','Cash-out refi'])
+  if (calculate===w2vs1099) chart.innerHTML = bars(result,
+    [['Annual take-home','w2NetTakeHome','contractNetTakeHome']],['W-2','1099'])
+  if (calculate===mortgageRefi) chart.innerHTML = bars(result,
+    [['Monthly principal and interest','currentPI','newPI']],['Current loan','Refinance'])
+  if (calculate===debtPayoff) chart.innerHTML = bars(result,
+    [['Total interest','minInterest','snowballInterest','avalancheInterest']],['Minimums','Snowball','Avalanche'])
   if (calculate===scorp) {
     chart.innerHTML = curve(input)
     const slider = chart.querySelector('input')

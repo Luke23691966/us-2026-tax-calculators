@@ -102,3 +102,114 @@ export function rental({price,down,rate,years,closing,rehab,rent,fixed,vacancy,r
     refiFlow:noi-refiPayment,left:positive(project-proceeds),excess:positive(proceeds-project),
     recycled:project ? proceeds/project*100 : 0}
 }
+
+export function w2vs1099({w2Salary=135000,w2Bonus=0,matchRate=4,employerHealth=8400,ptoDays=20,
+  hourlyRate=85,hoursPerWeek=40,billableWeeks=46,bizExpenses=6000,selfHealth=8400,
+  status='single',stateRate=5}={}) {
+  const filing = status==='mfj' ? 'joint' : 'single'
+  const incomeTax = adjusted => federal(positive(adjusted-deduction(filing)),filing) + positive(adjusted)*stateRate/100
+  const additional = pay => positive(pay-threshold(filing))*0.009
+  const wages = w2Salary+w2Bonus
+  const match = w2Salary*matchRate/100
+  const ptoValue = w2Salary*ptoDays/260
+  const w2TotalComp = wages+match+employerHealth
+  const fica = (Math.min(wages,wageBase)*social+wages*medicareRate)/2 + additional(wages)
+  const w2NetTakeHome = wages-fica-incomeTax(wages)
+  const hours = hoursPerWeek*billableWeeks
+  const contractGross = hourlyRate*hours
+  const contractProfit = contractGross-bizExpenses
+  function takeHome(profit) {
+    const payroll = selfEmployment(profit,0,400)
+    return profit-selfHealth-payroll.se-additional(payroll.earnings)-incomeTax(profit-payroll.half-selfHealth)
+  }
+  const contractNetTakeHome = takeHome(contractProfit)
+  const target = w2NetTakeHome+match
+  // Search annual gross so the initial bound works even with very few billable hours.
+  let low = 0
+  let high = 4*(positive(target)+bizExpenses+selfHealth+1)
+  for (let i=0;i<64;i++) {
+    const mid = (low+high)/2
+    if (takeHome(mid-bizExpenses)<target) low = mid
+    else high = mid
+  }
+  const breakEvenHourly = hours>0 ? Math.round(high/hours*100)/100 : 0
+  return {w2TotalComp,ptoValue,match,w2NetTakeHome,contractGross,contractProfit,contractNetTakeHome,
+    netDiff:contractNetTakeHome-w2NetTakeHome,breakEvenHourly}
+}
+
+export function mortgageRefi({balance=380000,homeValue=440000,currentRate=6.875,remainingYears=27,
+  monthlyPmi=190,newRate=5.75,newTermYears=30,closingCosts=6500,extraMonthly=300,holdYears=7}={}) {
+  const currentPI = mortgage(balance,currentRate,remainingYears)
+  const newPI = mortgage(balance,newRate,newTermYears)
+  const monthlyPiSavings = currentPI-newPI
+  const breakEvenMonths = monthlyPiSavings>0 ? Math.ceil(closingCosts/monthlyPiSavings) : -1
+  function schedule(rate,years,payment) {
+    let principal = balance
+    let months = 0
+    let interest = 0
+    let holdInterest = 0
+    let drop = balance <= homeValue*0.8 ? 0 : null
+    while (principal>0 && months<years*12) {
+      months++
+      const charge = principal*rate/1200
+      interest += charge
+      if (months<=holdYears*12) holdInterest += charge
+      principal = months===years*12 ? 0 : positive(principal-(payment-charge))
+      if (drop===null && principal<=homeValue*0.8) drop = months
+    }
+    return {months,interest,holdInterest,drop}
+  }
+  const baseline = schedule(currentRate,remainingYears,currentPI)
+  const extra = schedule(currentRate,remainingYears,currentPI+extraMonthly)
+  const refi = schedule(newRate,newTermYears,newPI)
+  // Paid principal plus remaining balance equals the original balance on both loans.
+  return {currentPI,newPI,monthlyPiSavings,breakEvenMonths,
+    refiNetHoldSavings:baseline.holdInterest-refi.holdInterest-closingCosts,
+    extraInterestSaved:baseline.interest-extra.interest,extraMonthsSaved:baseline.months-extra.months,
+    pmiDropBaselineMonths:baseline.drop,pmiDropExtraMonths:extra.drop,
+    pmiSaved:(baseline.drop-extra.drop)*monthlyPmi}
+}
+
+export function debtPayoff({d1Bal=4500,d1Apr=24.99,d1Min=135,d2Bal=9200,d2Apr=19.99,d2Min=230,
+  d3Bal=14800,d3Apr=6.9,d3Min=310,d4Bal=10000,d4Apr=5.5,d4Min=120,extraMonthly=300}={}) {
+  const slots = [[d1Bal,d1Apr,d1Min],[d2Bal,d2Apr,d2Min],[d3Bal,d3Apr,d3Min],[d4Bal,d4Apr,d4Min]]
+  function payoff(order) {
+    let debts = slots.map(([balance,apr,min],i)=>({balance,apr,min,id:i+1})).filter(d=>d.balance>0)
+    const budget = debts.reduce((sum,d)=>sum+d.min,extraMonthly)
+    let months = 0
+    let interest = 0
+    let first = 0
+    function pay(debt,amount) {
+      const paid = Math.min(amount,debt.balance)
+      debt.balance -= paid
+      if (!debt.balance && !first) first = debt.id
+      return paid
+    }
+    while (debts.length && months<600) {
+      months++
+      let left = budget
+      for (const debt of debts) {
+        const charge = debt.balance*debt.apr/1200
+        interest += charge
+        debt.balance += charge
+        left -= pay(debt,debt.min)
+      }
+      if (order) {
+        for (const debt of debts.sort(order)) {
+          if (left<=0) break
+          left -= pay(debt,left)
+        }
+      }
+      debts = debts.filter(d=>d.balance>0)
+    }
+    return {months,interest,first,unpaid:debts.length>0}
+  }
+  const min = payoff()
+  const snowball = payoff((a,b)=>a.balance-b.balance)
+  const avalanche = payoff((a,b)=>b.apr-a.apr)
+  return {minMonths:min.months,minInterest:min.interest,snowballMonths:snowball.months,
+    snowballInterest:snowball.interest,avalancheMonths:avalanche.months,avalancheInterest:avalanche.interest,
+    avalancheVsSnowballSaved:snowball.interest-avalanche.interest,avalancheVsMinSaved:min.interest-avalanche.interest,
+    snowballFirstPaid:snowball.first,avalancheFirstPaid:avalanche.first,
+    minUnpaid:min.unpaid,snowballUnpaid:snowball.unpaid,avalancheUnpaid:avalanche.unpaid}
+}
