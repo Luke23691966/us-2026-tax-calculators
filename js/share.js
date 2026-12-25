@@ -14,7 +14,8 @@ export function applyQueryParams(fields, search) {
     } else {
       if (!/^-?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?$/i.test(value)) continue
       const n = Number(value)
-      if (!Number.isFinite(n) || n < Number(field.min) || n > Number(field.max)) continue
+      if (!Number.isFinite(n) || n < Number(field.min) || (field.max && n > Number(field.max))) continue
+      if (field.dataset?.positive !== undefined && n <= 0) continue
       if (field.step === '1' && !Number.isInteger(n)) continue
     }
     field.value = value

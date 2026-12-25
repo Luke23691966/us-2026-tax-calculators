@@ -1,15 +1,39 @@
 import {applyQueryParams, scenarioURL} from './share.js'
-import {scorp, solo, quarterly, rental, w2vs1099, mortgageRefi, debtPayoff} from './calculators.js'
+import {scorp, solo, quarterly, rental, w2vs1099, mortgageRefi, debtPayoff, scheduleC, strProfit, renovation} from './calculators.js'
 
 const form = document.querySelector('form')
-const calculate = {scorp,solo,quarterly,rental,w2vs1099,mortgageRefi,debtPayoff}[form.dataset.model]
+const calculate = {scorp,solo,quarterly,rental,w2vs1099,mortgageRefi,debtPayoff,scheduleC,strProfit,renovation}[form.dataset.model]
 const money = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'})
 const compact = new Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:1})
 const chart = document.querySelector('#chart')
 const percentage = n => n.toFixed(2)+'%'
 
 function format(key,n,result) {
-  if (['reserve','recycled'].includes(key)) return percentage(n)
+  if (calculate===renovation) {
+    if (key.startsWith('lowest')) return 'Contractor '+n
+    if (/^(adjusted|comparable)[ABC]$/.test(key)) {
+      const bid = result.bids[key.at(-1)]
+      if (!bid) return '—'
+      return money.format(key.startsWith('adjusted') ? bid.adjustedBid : bid.applesToApples)
+    }
+    if (key==='note') {
+      const notes = []
+      for (const [id,bid] of Object.entries(result.bids)) {
+        if (bid.taxWarning) notes.push('Contractor '+id+' — '+bid.taxWarning+'.')
+      }
+      if (result.remainingVsTarget < 0) notes.push('Over budget by '+money.format(-result.remainingVsTarget)+'.')
+      else if (result.reserveUsed > 0) notes.push('Contingency used: '+money.format(result.reserveUsed)+'.')
+      return notes.join(' ')
+    }
+  }
+  if (key==='note') return n
+  if (key==='dscr') return n===null ? '— (no debt)' : n.toFixed(2)
+  if (key==='breakEvenOccupancy' && n===null) return 'Cannot break even'
+  if (key==='breakEvenOccupancy' && n>1) return 'Above 100%'
+  if (n===null) return '—'
+  if (['netMargin','capRate','cashOnCash','breakEvenOccupancy'].includes(key)) return percentage(n*100)
+  if (key==='bookedNights' || key==='stays') return n.toFixed(2)
+  if ((key==='reserve' && calculate===quarterly) || key==='recycled') return percentage(n)
   if (key==='breakEvenHourly') return money.format(n)+'/hr'
   if (key==='breakEvenMonths' && n<0) return 'No break-even'
   if (key.endsWith('FirstPaid')) return ['None','Credit Card A','Credit Card B','Auto Loan','Student Loan'][n]
@@ -70,15 +94,32 @@ function curve(input) {
 
 function update() {
   const valid = form.checkValidity()
-  document.querySelector('#error').hidden = valid
+  const error = document.querySelector('#error')
+  error.hidden = valid
   document.querySelector('#results').hidden = !valid
-  if (!valid) return
+  if (!valid) {
+    error.textContent = form.elements.namedItem('homeOffice')?.validity?.rangeOverflow
+      ? 'The simplified home office cap is $1,500.'
+      : 'Complete all fields using values within the allowed ranges.'
+    return
+  }
   const input = Object.fromEntries([...new FormData(form)].map(([key,v])=>
     [key,form.elements.namedItem(key).type==='number' ? Number(v) : v]))
-  const result = calculate(input)
+  let result
+  try {
+    result = calculate(input)
+  } catch (err) {
+    if (!(err instanceof RangeError)) throw err
+    error.textContent = err.message
+    error.hidden = false
+    document.querySelector('#results').hidden = true
+    return
+  }
   for (const field of document.querySelectorAll('output')) {
     field.value = format(field.id,result[field.id],result)
   }
+  if (calculate===strProfit) chart.innerHTML = bars(result,
+    [['Annual cash flow','cashFlow','ltrCashFlow']],['Short-term rental','Long-term lease'])
   if (calculate===solo) chart.innerHTML = bars(result,[['Annual contributions','total','sep'],['Tax savings','soloTax','sepTax']],['Solo 401(k)','SEP IRA'])
   if (calculate===rental) chart.innerHTML = bars(result,[['Monthly cash flow','buyFlow','refiFlow'],['Cash left in deal','buyCash','left']],['Buy & hold','Cash-out refi'])
   if (calculate===w2vs1099) chart.innerHTML = bars(result,
@@ -138,7 +179,7 @@ async function copyLink(href) {
 }
 
 copyButton.addEventListener('click',async () => {
-  if (!form.reportValidity()) return
+  if (!form.reportValidity() || !document.querySelector('#error').hidden) return
   const href = scenarioURL(window.location.href,form.elements)
   replaceURL(href)
   clearTimeout(noticeTimer)

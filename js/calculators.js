@@ -213,3 +213,85 @@ export function debtPayoff({d1Bal=4500,d1Apr=24.99,d1Min=135,d2Bal=9200,d2Apr=19
     snowballFirstPaid:snowball.first,avalancheFirstPaid:avalanche.first,
     minUnpaid:min.unpaid,snowballUnpaid:snowball.unpaid,avalancheUnpaid:avalanche.unpaid}
 }
+
+function validateAmounts(input, percentages) {
+  for (const value of Object.values(input)) {
+    if (!Number.isFinite(value) || value < 0) throw new RangeError('Enter nonnegative amounts.')
+  }
+  for (const key of percentages) {
+    if (input[key] > 100) throw new RangeError('Enter percentages between 0 and 100.')
+  }
+}
+
+export function scheduleC(input) {
+  validateAmounts(input,['reserveRate'])
+  const {gross,returns,cogs,expenses,homeOffice,miles,mileageRate,reserveRate,draws}=input
+  if (homeOffice > 1500) throw new RangeError('The simplified home office cap is $1,500.')
+  const grossProfit = gross - returns - cogs
+  const mileage = miles * mileageRate
+  const netProfit = grossProfit - expenses - homeOffice - mileage
+  const suggestedReserve = positive(netProfit) * (reserveRate / 100)
+  const afterReserve = netProfit - suggestedReserve
+  const drawsAfterReserve = afterReserve - draws
+  const notes = []
+  if (netProfit <= 0) notes.push('No profit to reserve from.')
+  if (drawsAfterReserve < 0) notes.push('Draws exceed profit after reserve.')
+  return {grossProfit,mileage,netProfit,suggestedReserve,afterReserve,drawsAfterReserve,
+    netMargin:gross > 0 ? netProfit / gross : null,note:notes.join(' ')}
+}
+
+export function strProfit(input) {
+  validateAmounts(input,['down','rate','occ','platform','mgmt','reserve','ltrVac','ltrMgmt','ltrMaint'])
+  const {price,down,rate,years,closing,setup,occ,adr,stay,platform,mgmt,reserve,
+    cleaner,cleanFee,supplies,fixed,ltrRent,ltrVac,ltrMgmt,ltrMaint,ltrIns,ltrSharedFixed}=input
+  if (!price || !stay) throw new RangeError('Price and average stay must be greater than zero.')
+  if (years < 1 || years > 30) throw new RangeError('Enter a loan term of 1 to 30 years.')
+
+  const bookedNights = 365 * (occ / 100)
+  const revenue = bookedNights * adr
+  const stays = bookedNights / stay
+  const netCleaningPerStay = positive(cleaner - cleanFee)
+  const perStay = netCleaningPerStay + supplies
+  const feeRate = (platform + mgmt + reserve) / 100
+  const variableCosts = revenue * feeRate + stays * perStay
+  const fixedAnnual = fixed * 12
+  const noi = revenue - variableCosts - fixedAnnual
+  const loan = price * (1 - down / 100)
+  const monthlyPI = mortgage(loan,rate,years)
+  const debtService = monthlyPI * 12
+  const cashFlow = noi - debtService
+  const startupCash = price * (down / 100) + closing + setup
+  const contribPerNight = adr * (1 - feeRate) - perStay / stay
+  const breakEvenOccupancy = contribPerNight > 0 ? (fixedAnnual + debtService) / (365 * contribPerNight) : null
+
+  const ltrEgi = ltrRent * 12 * (1 - ltrVac / 100)
+  const ltrOpex = ltrEgi * ((ltrMgmt + ltrMaint) / 100) + 12 * (ltrIns + ltrSharedFixed)
+  const ltrNoi = ltrEgi - ltrOpex
+  const ltrCashFlow = ltrNoi - debtService
+  return {bookedNights,revenue,stays,netCleaningPerStay,variableCosts,fixedAnnual,noi,loan,
+    monthlyPI,debtService,cashFlow,startupCash,cashOnCash:startupCash > 0 ? cashFlow/startupCash : null,
+    capRate:noi/price,dscr:debtService > 0 ? noi/debtService : null,contribPerNight,breakEvenOccupancy,
+    ltrEgi,ltrOpex,ltrNoi,ltrCashFlow,strAdvantage:cashFlow-ltrCashFlow}
+}
+
+export function renovation(input) {
+  validateAmounts(input,['reservePct'])
+  const {target,reservePct,changes}=input
+  const reserve = target * (reservePct / 100)
+  const bids = {}
+  for (const id of ['A','B','C']) {
+    const sub = input['sub'+id]
+    if (!sub) continue
+    const tax = input['tax'+id]
+    const adjustedBid = sub * (1 + tax/100 + input['ohp'+id]/100) + input['permit'+id]
+    bids[id] = {adjustedBid,applesToApples:adjustedBid + input['miss'+id],
+      taxWarning:tax === 0 ? 'Confirm whether tax is included' : null}
+  }
+  const active = Object.keys(bids)
+  if (!active.length) throw new RangeError('Enter at least one contractor subtotal greater than zero.')
+  const lowest = key => active.reduce((a,b)=>bids[b][key] < bids[a][key] ? b : a)
+  const lowestComparable = lowest('applesToApples')
+  const remainingVsTarget = target - (bids[lowestComparable].applesToApples + changes)
+  return {reserve,baseBudget:target-reserve,bids,lowestAdjusted:lowest('adjustedBid'),
+    lowestComparable,remainingVsTarget,reserveUsed:positive(reserve-remainingVsTarget)}
+}
