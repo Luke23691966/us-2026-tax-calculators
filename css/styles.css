@@ -16,8 +16,8 @@ h3{font-size:1.05rem}
 .icon svg{width:29px;height:29px}
 .c0{width:37px;height:39px;background:var(--green);color:white;border-radius:11px}
 .c0 svg{width:26px}
-nav{flex-wrap:wrap;justify-content:center;gap:3px clamp(14px,1.65vw,24px);font-size:.92rem;font-weight:600;color:#405562}
-nav a{white-space:nowrap;padding:9px 0}
+nav{min-width:0;flex-wrap:wrap;justify-content:center;gap:3px clamp(14px,1.65vw,24px);font-size:.92rem;font-weight:600;color:#405562}
+nav a{overflow-wrap:anywhere;padding:9px 0}
 nav a:hover,nav [aria-current],footer a,.secondary,button{color:var(--green)}
 nav [aria-current]{box-shadow:inset 0 -2px}
 .hero{display:grid;grid-template-columns:1.63fr 1fr;align-items:center;padding:32px 0 38px}
@@ -27,9 +27,9 @@ nav [aria-current]{box-shadow:inset 0 -2px}
 .hero h1{font-size:clamp(2rem,4.2vw,3.65rem);letter-spacing:-.053em;line-height:1.09;margin:16px 0 20px}
 em{font-style:normal;color:var(--green)}
 .hero p{font-size:1.1rem;line-height:1.6}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
 .card,form,#results,aside{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 4px 10px #193c4506}
-.card{display:flex;flex-direction:column;padding:25px 23px 22px;transition:transform .18s,border-color .18s}
+.card{overflow-wrap:anywhere;display:flex;flex-direction:column;padding:23px 18px 20px;transition:transform .18s,border-color .18s}
 .card:hover{transform:translateY(-3px);border-color:#62b8a7}
 .c1{color:#087b68;background:#dbf5eb}
 .c2{color:#6554bd;background:#eeeafe}
@@ -79,8 +79,10 @@ output,strong{font-variant-numeric:tabular-nums;font-weight:700;overflow-wrap:an
 #chart svg{display:block;font-size:12px;fill:var(--muted)}
 .offers{display:grid;gap:14px;justify-items:center;margin:22px 0;text-align:center}
 aside{color:#963d2b}
-@media(max-width:1000px){
+@media(max-width:1100px){
  .cards{grid-template-columns:1fr 1fr}
+}
+@media(max-width:1000px){
  .hero p{font-size:1rem}
  .fields{grid-template-columns:1fr}
  .promo{padding:20px}
@@ -128,3 +130,6 @@ form .heading,.actions{flex-wrap:wrap;gap:8px}
 #copy-link{border:1px solid var(--green);border-radius:8px;padding:6px 10px;text-decoration:none;font-weight:600}
 #copy-link:hover{background:var(--green);color:white}
 #share-status{color:var(--green);font-size:.9rem;overflow-wrap:anywhere;user-select:all}
+
+form h3{margin:22px 0 12px}
+#note:not(:empty){display:block;margin-top:16px;font-size:.92rem;color:#8a4810}
