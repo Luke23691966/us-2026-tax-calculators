@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airbnb / Short-Term Rental Profit Calculator | LedgerKit</title>
+<meta name="description" content="Compare annual cash flow from short-term stays and a long-term lease on the same property.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Airbnb / Short-Term Rental Profit Calculator">
+<meta property="og:description" content="Compare annual cash flow from short-term stays and a long-term lease on the same property.">
+<meta property="og:url" content="https://luke23691966.github.io/us-2026-tax-calculators/airbnb-str-profit.html">
+<meta property="og:image" content="https://luke23691966.github.io/us-2026-tax-calculators/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LedgerKit 2026 free calculators for S-Corp vs LLC, Solo 401(k) vs SEP IRA, quarterly tax, and BRRRR rental analysis">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Airbnb / Short-Term Rental Profit Calculator">
+<meta name="twitter:description" content="Compare annual cash flow from short-term stays and a long-term lease on the same property.">
+<meta name="twitter:image" content="https://luke23691966.github.io/us-2026-tax-calculators/og-card.png">
+<link rel="canonical" href="https://luke23691966.github.io/us-2026-tax-calculators/airbnb-str-profit.html">
+<link rel="stylesheet" href="./css/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Airbnb / Short-Term Rental Profit Calculator", "url": "https://luke23691966.github.io/us-2026-tax-calculators/airbnb-str-profit.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "url": "https://luke23691966.github.io/us-2026-tax-calculators/airbnb-str-profit.html", "mainEntity": [{"@type": "Question", "name": "How does seasonality affect this estimate?", "acceptedAnswer": {"@type": "Answer", "text": "This calculator uses annual average occupancy and ADR. The full Excel template models 12-month seasonality."}}, {"@type": "Question", "name": "Which costs are shared?", "acceptedAnswer": {"@type": "Answer", "text": "Both options use the same mortgage. Include property tax and HOA in total short-term fixed costs and enter them separately for the lease. Guest cleaning fees offset cleaner costs up to the amount paid."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="./index.html"><span class="icon c0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8m-8 5h1m3 0h1m3 0h.1M8 16h1m3 0h1m3 0h.1"/></svg></span>LedgerKit</a>
+<nav aria-label="Main"><a href="./index.html">Home</a><a href="./scorp-vs-llc.html">S-Corp vs LLC</a><a href="./solo-401k-vs-sep-ira.html">Solo 401(k) vs SEP IRA</a><a href="./quarterly-tax.html">Quarterly Tax</a><a href="./brrrr-analyzer.html">BRRRR Analyzer</a><a href="./w2-vs-1099.html">W-2 vs 1099</a><a href="./mortgage-refi-pmi.html">Mortgage Refi</a><a href="./debt-snowball-vs-avalanche.html">Debt Payoff</a><a href="./schedule-c-profit-tax-reserve.html">Schedule C</a><a href="./airbnb-str-profit.html" aria-current="page">Airbnb / STR</a><a href="./renovation-budget-bid-comparison.html">Renovation bids</a></nav></div></header>
+<main class="wrap">
+<header class="intro"><span class="icon c2"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v11h14V10M9 21v-7h6v7"/></svg></span><div><h1>Airbnb / Short-Term Rental Profit Calculator</h1><p>Compare annual cash flow from short-term stays and a long-term lease on the same property.</p></div></header>
+<div class="workspace"><form data-model="strProfit"><div class="heading"><h2>Your inputs</h2><div class="actions"><button type="button" id="copy-link">Copy scenario link</button><button type="reset">Reset example</button></div></div>
+<div id="share-status" role="status"></div>
+<p>Change any value to update the estimate.</p>
+<h3>Purchase and financing</h3><div class="fields">
+<label>Purchase price<span>$<input type="number" name="price" required min="0" data-positive step="any" value="420000"></span></label>
+<label>Down payment<span><input type="number" name="down" required min="0" max="100" step="any" value="20">%</span></label>
+<label>Annual interest rate<span><input type="number" name="rate" required min="0" max="100" step="any" value="7.125">%</span></label>
+<label>Loan term (years)<span><input type="number" name="years" required min="1" max="30" step="any" value="30"></span></label>
+<label>Closing costs<span>$<input type="number" name="closing" required min="0" step="any" value="10500"></span></label>
+<label>Setup and furnishing<span>$<input type="number" name="setup" required min="0" step="any" value="24500"></span></label>
+</div>
+
+<h3>Short-term rentals</h3><div class="fields">
+<label>Annual occupancy<span><input type="number" name="occ" required min="0" max="100" step="any" value="66.0547945205479">%</span></label>
+<label>Average daily rate (ADR)<span>$<input type="number" name="adr" required min="0" step="any" value="264.762339278308"></span></label>
+<label>Nights per stay<span><input type="number" name="stay" required min="0" data-positive step="any" value="3.27102997263042"></span></label>
+<label>Platform fees<span><input type="number" name="platform" required min="0" max="100" step="any" value="3">%</span></label>
+<label>Management<span><input type="number" name="mgmt" required min="0" max="100" step="any" value="10">%</span></label>
+<label>Maintenance reserve<span><input type="number" name="reserve" required min="0" max="100" step="any" value="5">%</span></label>
+<label>Cleaner per stay<span>$<input type="number" name="cleaner" required min="0" step="any" value="155"></span></label>
+<label>Guest cleaning fee<span>$<input type="number" name="cleanFee" required min="0" step="any" value="140"></span></label>
+<label>Supplies per stay<span>$<input type="number" name="supplies" required min="0" step="any" value="18"></span></label>
+<label>Total monthly fixed costs<span>$<input type="number" name="fixed" required min="0" step="any" value="975"></span></label>
+</div>
+
+<h3>Long-term lease</h3><div class="fields">
+<label>Monthly rent<span>$<input type="number" name="ltrRent" required min="0" step="any" value="2450"></span></label>
+<label>Vacancy<span><input type="number" name="ltrVac" required min="0" max="100" step="any" value="5">%</span></label>
+<label>Management<span><input type="number" name="ltrMgmt" required min="0" max="100" step="any" value="8">%</span></label>
+<label>Maintenance<span><input type="number" name="ltrMaint" required min="0" max="100" step="any" value="8">%</span></label>
+<label>Monthly insurance<span>$<input type="number" name="ltrIns" required min="0" step="any" value="150"></span></label>
+<label>Monthly property tax + HOA<span>$<input type="number" name="ltrSharedFixed" required min="0" step="any" value="210"></span></label>
+</div>
+</form>
+<div><aside id="error" role="alert" hidden>Complete all fields using values within the allowed ranges.</aside>
+<section id="results" aria-label="Live estimate"><div class="rows">
+<div><span>Annual STR cash flow</span><output id="cashFlow"></output></div>
+<div><span>Booked nights</span><output id="bookedNights"></output></div>
+<div><span>Estimated stays</span><output id="stays"></output></div>
+<div><span>Annual revenue</span><output id="revenue"></output></div>
+<div><span>Net cleaning per stay</span><output id="netCleaningPerStay"></output></div>
+<div><span>Variable costs</span><output id="variableCosts"></output></div>
+<div><span>Annual fixed costs</span><output id="fixedAnnual"></output></div>
+<div><span>Net operating income</span><output id="noi"></output></div>
+<div><span>Loan principal</span><output id="loan"></output></div>
+<div><span>Monthly principal and interest</span><output id="monthlyPI"></output></div>
+<div><span>Annual debt service</span><output id="debtService"></output></div>
+<div><span>Startup cash</span><output id="startupCash"></output></div>
+<div><span>Cash-on-cash return</span><output id="cashOnCash"></output></div>
+<div><span>Cap rate</span><output id="capRate"></output></div>
+<div><span>Debt service coverage (DSCR)</span><output id="dscr"></output></div>
+<div><span>Contribution per night</span><output id="contribPerNight"></output></div>
+<div><span>Break-even occupancy</span><output id="breakEvenOccupancy"></output></div>
+<div><span>Effective annual rent</span><output id="ltrEgi"></output></div>
+<div><span>Annual lease expenses</span><output id="ltrOpex"></output></div>
+<div><span>Long-term net operating income</span><output id="ltrNoi"></output></div>
+<div><span>Annual long-term cash flow</span><output id="ltrCashFlow"></output></div>
+<div><span>Annual STR advantage</span><output id="strAdvantage"></output></div>
+</div><div id="chart"></div></section>
+<div class="offers"><a class="button" href="https://luke901.gumroad.com/l/us-airbnb-str-profit-analyzer">STR profit analyzer · US$19 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="secondary" href="./brrrr-analyzer.html">Explore the BRRRR analyzer</a></div></div></div>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>How does seasonality affect this estimate?</summary><p>This calculator uses annual average occupancy and ADR. The full Excel template models 12-month seasonality.</p></details><details><summary>Which costs are shared?</summary><p>Both options use the same mortgage. Include property tax and HOA in total short-term fixed costs and enter them separately for the lease. Guest cleaning fees offset cleaner costs up to the amount paid.</p></details></section>
+</main>
+<footer class="wrap"><p>For educational use only. Estimates are not CPA, legal, tax, or investment advice. Verify your assumptions with a qualified professional.</p>
+<a href="./index.html">All calculators</a></footer>
+<script type="module" src="./js/ui.js"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-# LedgerKit v1.2 — Seven free US tax and personal finance calculators
+# LedgerKit v1.3 — 10 calculators across 11 pages
 
 [Open the calculator hub](https://luke23691966.github.io/us-2026-tax-calculators/) to compare business structures, plan retirement contributions, estimate quarterly taxes, compare job offers or plan a loan payoff. No sign-up required.
 
@@ -9,6 +9,9 @@
 - [W-2 vs 1099](https://luke23691966.github.io/us-2026-tax-calculators/w2-vs-1099.html) — Compare annual take-home pay and find the hourly rate that replaces salary after tax plus the employer match.
 - [Mortgage refinance and PMI](https://luke23691966.github.io/us-2026-tax-calculators/mortgage-refi-pmi.html) — Compare P&I savings and closing costs with the change in equity at sale. Model extra payments and the 80% LTV milestone separately.
 - [Debt snowball vs avalanche](https://luke23691966.github.io/us-2026-tax-calculators/debt-snowball-vs-avalanche.html) — Compare four debts under fixed minimums, smallest balance first and highest APR first. Unpaid balances at the 600-month limit display as 600+ months.
+- [Schedule C](https://luke23691966.github.io/us-2026-tax-calculators/schedule-c-profit-tax-reserve.html) — Estimate net profit, set aside a share for taxes and see what remains after owner draws.
+- [Airbnb / STR](https://luke23691966.github.io/us-2026-tax-calculators/airbnb-str-profit.html) — Compare annual cash flow from short-term stays and a long-term lease on the same property.
+- [Renovation bids](https://luke23691966.github.io/us-2026-tax-calculators/renovation-budget-bid-comparison.html) — Compare three bids on the same scope and see how change orders affect your contingency reserve.
 
 ## 2026 IRS and SSA assumptions
 

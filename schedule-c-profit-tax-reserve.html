@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schedule C Profit &amp; Tax Reserve Calculator | LedgerKit</title>
+<meta name="description" content="Estimate net profit, set aside a share for taxes and see what remains after owner draws.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Schedule C Profit &amp; Tax Reserve Calculator">
+<meta property="og:description" content="Estimate net profit, set aside a share for taxes and see what remains after owner draws.">
+<meta property="og:url" content="https://luke23691966.github.io/us-2026-tax-calculators/schedule-c-profit-tax-reserve.html">
+<meta property="og:image" content="https://luke23691966.github.io/us-2026-tax-calculators/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LedgerKit 2026 free calculators for S-Corp vs LLC, Solo 401(k) vs SEP IRA, quarterly tax, and BRRRR rental analysis">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Schedule C Profit &amp; Tax Reserve Calculator">
+<meta name="twitter:description" content="Estimate net profit, set aside a share for taxes and see what remains after owner draws.">
+<meta name="twitter:image" content="https://luke23691966.github.io/us-2026-tax-calculators/og-card.png">
+<link rel="canonical" href="https://luke23691966.github.io/us-2026-tax-calculators/schedule-c-profit-tax-reserve.html">
+<link rel="stylesheet" href="./css/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Schedule C Profit & Tax Reserve Calculator", "url": "https://luke23691966.github.io/us-2026-tax-calculators/schedule-c-profit-tax-reserve.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "url": "https://luke23691966.github.io/us-2026-tax-calculators/schedule-c-profit-tax-reserve.html", "mainEntity": [{"@type": "Question", "name": "What should I include in expenses?", "acceptedAnswer": {"@type": "Answer", "text": "Exclude cost of goods sold, mileage and home office amounts entered separately. The simplified home office cap is $1,500 (300 square feet at $5 each)."}}, {"@type": "Question", "name": "How do draws affect my reserve?", "acceptedAnswer": {"@type": "Answer", "text": "The calculator applies your chosen percentage to positive net profit before draws. The reserve is a savings goal, not a calculation of tax owed."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="./index.html"><span class="icon c0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8m-8 5h1m3 0h1m3 0h.1M8 16h1m3 0h1m3 0h.1"/></svg></span>LedgerKit</a>
+<nav aria-label="Main"><a href="./index.html">Home</a><a href="./scorp-vs-llc.html">S-Corp vs LLC</a><a href="./solo-401k-vs-sep-ira.html">Solo 401(k) vs SEP IRA</a><a href="./quarterly-tax.html">Quarterly Tax</a><a href="./brrrr-analyzer.html">BRRRR Analyzer</a><a href="./w2-vs-1099.html">W-2 vs 1099</a><a href="./mortgage-refi-pmi.html">Mortgage Refi</a><a href="./debt-snowball-vs-avalanche.html">Debt Payoff</a><a href="./schedule-c-profit-tax-reserve.html" aria-current="page">Schedule C</a><a href="./airbnb-str-profit.html">Airbnb / STR</a><a href="./renovation-budget-bid-comparison.html">Renovation bids</a></nav></div></header>
+<main class="wrap">
+<header class="intro"><span class="icon c1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6M9 12h6"/></svg></span><div><h1>Schedule C Profit &amp; Tax Reserve Calculator</h1><p>Estimate net profit, set aside a share for taxes and see what remains after owner draws.</p></div></header>
+<div class="workspace"><form data-model="scheduleC"><div class="heading"><h2>Your inputs</h2><div class="actions"><button type="button" id="copy-link">Copy scenario link</button><button type="reset">Reset example</button></div></div>
+<div id="share-status" role="status"></div>
+<p>Change any value to update the estimate.</p>
+<h3>Annual sales and costs</h3><div class="fields">
+<label>Gross receipts<span>$<input type="number" name="gross" required min="0" step="any" value="132196"></span></label>
+<label>Returns and allowances<span>$<input type="number" name="returns" required min="0" step="any" value="4392"></span></label>
+<label>Cost of goods sold<span>$<input type="number" name="cogs" required min="0" step="any" value="0"></span></label>
+<label>Other business expenses<span>$<input type="number" name="expenses" required min="0" step="any" value="41473.11"></span></label>
+</div>
+
+<h3>Deductions</h3><div class="fields">
+<label>Simplified home office ($1,500 max)<span>$<input type="number" name="homeOffice" required min="0" max="1500" step="any" value="1080"></span></label>
+<label>Business miles<span><input type="number" name="miles" required min="0" step="any" value="0"></span></label>
+<label>Rate per mile<span>$<input type="number" name="mileageRate" required min="0" step="any" value="0"></span></label>
+</div>
+
+<h3>Cash planning</h3><div class="fields">
+<label>Tax reserve rate<span><input type="number" name="reserveRate" required min="0" max="100" step="any" value="27">%</span></label>
+<label>Owner draws<span>$<input type="number" name="draws" required min="0" step="any" value="0"></span></label>
+</div>
+</form>
+<div><aside id="error" role="alert" hidden>Complete all fields using values within the allowed ranges.</aside>
+<section id="results" aria-label="Live estimate"><div class="rows">
+<div><span>Suggested tax reserve</span><output id="suggestedReserve"></output></div>
+<div><span>Gross profit</span><output id="grossProfit"></output></div>
+<div><span>Mileage deduction</span><output id="mileage"></output></div>
+<div><span>Net profit</span><output id="netProfit"></output></div>
+<div><span>Net margin</span><output id="netMargin"></output></div>
+<div><span>Profit after reserve</span><output id="afterReserve"></output></div>
+<div><span>Balance after draws</span><output id="drawsAfterReserve"></output></div>
+</div><output id="note"></output><div id="chart"></div></section>
+<div class="offers"><a class="button" href="https://luke901.gumroad.com/l/us-llc-bookkeeping-schedule-c-tracker">Schedule C tracker · US$19 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="secondary" href="https://luke901.gumroad.com/l/us-self-employed-tax-quick-check-free">Free Excel Quick-Check · $0+</a></div></div></div>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>What should I include in expenses?</summary><p>Exclude cost of goods sold, mileage and home office amounts entered separately. The simplified home office cap is $1,500 (300 square feet at $5 each).</p></details><details><summary>How do draws affect my reserve?</summary><p>The calculator applies your chosen percentage to positive net profit before draws. The reserve is a savings goal, not a calculation of tax owed.</p></details></section>
+</main>
+<footer class="wrap"><p>For educational use only. Estimates are not CPA, legal, tax, or investment advice. Verify your assumptions with a qualified professional.</p>
+<a href="./index.html">All calculators</a></footer>
+<script type="module" src="./js/ui.js"></script>
+</body>
+</html>

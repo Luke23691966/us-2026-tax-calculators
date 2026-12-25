@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Renovation Budget &amp; Contractor Bid Comparison Calculator | LedgerKit</title>
+<meta name="description" content="Compare three bids on the same scope and see how change orders affect your contingency reserve.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Home Renovation Budget &amp; Contractor Bid Comparison Calculator">
+<meta property="og:description" content="Compare three bids on the same scope and see how change orders affect your contingency reserve.">
+<meta property="og:url" content="https://luke23691966.github.io/us-2026-tax-calculators/renovation-budget-bid-comparison.html">
+<meta property="og:image" content="https://luke23691966.github.io/us-2026-tax-calculators/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LedgerKit 2026 free calculators for S-Corp vs LLC, Solo 401(k) vs SEP IRA, quarterly tax, and BRRRR rental analysis">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Home Renovation Budget &amp; Contractor Bid Comparison Calculator">
+<meta name="twitter:description" content="Compare three bids on the same scope and see how change orders affect your contingency reserve.">
+<meta name="twitter:image" content="https://luke23691966.github.io/us-2026-tax-calculators/og-card.png">
+<link rel="canonical" href="https://luke23691966.github.io/us-2026-tax-calculators/renovation-budget-bid-comparison.html">
+<link rel="stylesheet" href="./css/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Home Renovation Budget & Contractor Bid Comparison Calculator", "url": "https://luke23691966.github.io/us-2026-tax-calculators/renovation-budget-bid-comparison.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "url": "https://luke23691966.github.io/us-2026-tax-calculators/renovation-budget-bid-comparison.html", "mainEntity": [{"@type": "Question", "name": "How do I compare different scopes?", "acceptedAnswer": {"@type": "Answer", "text": "Enter a zero subtotal to skip a contractor. Add the estimated cost of excluded work to each active bid so all three cover the same project."}}, {"@type": "Question", "name": "What does the remaining balance include?", "acceptedAnswer": {"@type": "Answer", "text": "The balance subtracts the lowest comparable bid and change orders from your target. A balance below the planned reserve means you have used some contingency."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="./index.html"><span class="icon c0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8m-8 5h1m3 0h1m3 0h.1M8 16h1m3 0h1m3 0h.1"/></svg></span>LedgerKit</a>
+<nav aria-label="Main"><a href="./index.html">Home</a><a href="./scorp-vs-llc.html">S-Corp vs LLC</a><a href="./solo-401k-vs-sep-ira.html">Solo 401(k) vs SEP IRA</a><a href="./quarterly-tax.html">Quarterly Tax</a><a href="./brrrr-analyzer.html">BRRRR Analyzer</a><a href="./w2-vs-1099.html">W-2 vs 1099</a><a href="./mortgage-refi-pmi.html">Mortgage Refi</a><a href="./debt-snowball-vs-avalanche.html">Debt Payoff</a><a href="./schedule-c-profit-tax-reserve.html">Schedule C</a><a href="./airbnb-str-profit.html">Airbnb / STR</a><a href="./renovation-budget-bid-comparison.html" aria-current="page">Renovation bids</a></nav></div></header>
+<main class="wrap">
+<header class="intro"><span class="icon c3"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v17H5zM9 2h6v4H9zM9 11h6M9 15h6"/></svg></span><div><h1>Home Renovation Budget &amp; Contractor Bid Comparison Calculator</h1><p>Compare three bids on the same scope and see how change orders affect your contingency reserve.</p></div></header>
+<div class="workspace"><form data-model="renovation"><div class="heading"><h2>Your inputs</h2><div class="actions"><button type="button" id="copy-link">Copy scenario link</button><button type="reset">Reset example</button></div></div>
+<div id="share-status" role="status"></div>
+<p>Change any value to update the estimate.</p>
+<h3>Project budget</h3><div class="fields">
+<label>Target budget<span>$<input type="number" name="target" required min="0" step="any" value="85000"></span></label>
+<label>Contingency reserve<span><input type="number" name="reservePct" required min="0" max="100" step="any" value="15">%</span></label>
+<label>Change orders<span>$<input type="number" name="changes" required min="0" step="any" value="3750"></span></label>
+</div>
+
+<h3>Contractor A</h3><div class="fields">
+<label>Bid subtotal<span>$<input type="number" name="subA" required min="0" step="any" value="62500"></span></label>
+<label>Tax<span><input type="number" name="taxA" required min="0" step="any" value="4">%</span></label>
+<label>Overhead and profit<span><input type="number" name="ohpA" required min="0" step="any" value="12">%</span></label>
+<label>Permits<span>$<input type="number" name="permitA" required min="0" step="any" value="2200"></span></label>
+<label>Missing work<span>$<input type="number" name="missA" required min="0" step="any" value="0"></span></label>
+</div>
+
+<h3>Contractor B</h3><div class="fields">
+<label>Bid subtotal<span>$<input type="number" name="subB" required min="0" step="any" value="58000"></span></label>
+<label>Tax<span><input type="number" name="taxB" required min="0" step="any" value="0">%</span></label>
+<label>Overhead and profit<span><input type="number" name="ohpB" required min="0" step="any" value="15">%</span></label>
+<label>Permits<span>$<input type="number" name="permitB" required min="0" step="any" value="0"></span></label>
+<label>Missing work<span>$<input type="number" name="missB" required min="0" step="any" value="9100"></span></label>
+</div>
+
+<h3>Contractor C</h3><div class="fields">
+<label>Bid subtotal<span>$<input type="number" name="subC" required min="0" step="any" value="68600"></span></label>
+<label>Tax<span><input type="number" name="taxC" required min="0" step="any" value="3.5">%</span></label>
+<label>Overhead and profit<span><input type="number" name="ohpC" required min="0" step="any" value="10">%</span></label>
+<label>Permits<span>$<input type="number" name="permitC" required min="0" step="any" value="1800"></span></label>
+<label>Missing work<span>$<input type="number" name="missC" required min="0" step="any" value="0"></span></label>
+</div>
+</form>
+<div><aside id="error" role="alert" hidden>Complete all fields using values within the allowed ranges.</aside>
+<section id="results" aria-label="Live estimate"><div class="rows">
+<div><span>Remaining vs. target</span><output id="remainingVsTarget"></output></div>
+<div><span>Contingency reserve</span><output id="reserve"></output></div>
+<div><span>Base budget</span><output id="baseBudget"></output></div>
+<div><span>Lowest adjusted bid</span><output id="lowestAdjusted"></output></div>
+<div><span>Lowest comparable bid</span><output id="lowestComparable"></output></div>
+<div><span>A · Adjusted bid</span><output id="adjustedA"></output></div>
+<div><span>A · Including missing work</span><output id="comparableA"></output></div>
+<div><span>B · Adjusted bid</span><output id="adjustedB"></output></div>
+<div><span>B · Including missing work</span><output id="comparableB"></output></div>
+<div><span>C · Adjusted bid</span><output id="adjustedC"></output></div>
+<div><span>C · Including missing work</span><output id="comparableC"></output></div>
+</div><output id="note"></output><div id="chart"></div></section>
+<div class="offers"><a class="button" href="https://luke901.gumroad.com/l/us-home-renovation-budget-tracker">Renovation budget tracker · US$19 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></div></div>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>How do I compare different scopes?</summary><p>Enter a zero subtotal to skip a contractor. Add the estimated cost of excluded work to each active bid so all three cover the same project.</p></details><details><summary>What does the remaining balance include?</summary><p>The balance subtracts the lowest comparable bid and change orders from your target. A balance below the planned reserve means you have used some contingency.</p></details></section>
+</main>
+<footer class="wrap"><p>For educational use only. Estimates are not CPA, legal, tax, or investment advice. Verify your assumptions with a qualified professional.</p>
+<a href="./index.html">All calculators</a></footer>
+<script type="module" src="./js/ui.js"></script>
+</body>
+</html>
